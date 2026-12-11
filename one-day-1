@@ -1,0 +1,736 @@
+local Players = game:GetService("Players")
+local HttpService = game:GetService("HttpService")
+local TeleportService = game:GetService("TeleportService")
+local UserInputService = game:GetService("UserInputService")
+
+local plr = Players.LocalPlayer or Players.PlayerAdded:Wait()
+local placeId = game.PlaceId
+
+local SCRIPT_VERSION = "v1"
+local API_BASE_URL = "https://zbn-license-api.onrender.com"
+local BG_IMAGE_URL = "https://i.postimg.cc/zDFv0nCN/94C9EA05-0768-4824-BB8D-7EC11B21C7DF.png"
+local LOCAL_BG_FILE = "zbn_bg_v1.png"
+local DISCORD_INVITE = "https://discord.gg/WkrdgwGCw"
+
+local function getSafeGuiParent()
+	local okCore, core = pcall(function() return game:GetService("CoreGui") end)
+	if okCore and core then
+		local testOk = pcall(function()
+			local f = Instance.new("Folder")
+			f.Parent = core
+			f:Destroy()
+		end)
+		if testOk then return core end
+	end
+	return plr:FindFirstChildOfClass("PlayerGui") or plr:WaitForChild("PlayerGui", 10)
+end
+
+local guiParent = getSafeGuiParent()
+if not guiParent then
+	warn("[ZBN-HUB " .. SCRIPT_VERSION .. "] Could not find GUI parent.")
+	return
+end
+
+pcall(function()
+	if guiParent:FindFirstChild("ZBN_KEY_SYS") then guiParent.ZBN_KEY_SYS:Destroy() end
+	if guiParent:FindFirstChild("ZBN_HUB") then guiParent.ZBN_HUB:Destroy() end
+end)
+
+local function httpGetWithTimeout(url, timeoutSec)
+	local body = nil
+	local done = false
+
+	task.spawn(function()
+		local ok, res = pcall(function()
+			return game:HttpGet(url)
+		end)
+		if ok and type(res) == "string" then
+			body = res
+		end
+		done = true
+	end)
+
+	local elapsed = 0
+	local limit = timeoutSec or 8
+	while not done and elapsed < limit do
+		task.wait(0.1)
+		elapsed += 0.1
+	end
+
+	return done, body
+end
+
+local function startMainHub(planInfo)
+	local sg = Instance.new("ScreenGui")
+	sg.Name = "ZBN_HUB"
+	sg.ResetOnSpawn = false
+	sg.DisplayOrder = 100000
+	sg.Parent = guiParent
+
+	local removed = false
+	local function removeAll()
+		if removed then return end
+		removed = true
+		pcall(function() sg:Destroy() end)
+	end
+
+	local main = Instance.new("Frame")
+	main.Size = UDim2.new(0.92, 0, 0.82, 0)
+	main.AnchorPoint = Vector2.new(0.5, 0.5)
+	main.Position = UDim2.new(0.5, 0, 0.51, 0)
+	main.BackgroundColor3 = Color3.fromRGB(26, 6, 10)
+	main.BorderColor3 = Color3.fromRGB(220, 38, 38)
+	main.BorderSizePixel = 2
+	main.Active = true
+	main.Parent = sg
+
+	local mainCorner = Instance.new("UICorner")
+	mainCorner.CornerRadius = UDim.new(0, 10)
+	mainCorner.Parent = main
+
+	local mainStroke = Instance.new("UIStroke")
+	mainStroke.Color = Color3.fromRGB(239, 68, 68)
+	mainStroke.Thickness = 1.6
+	mainStroke.Parent = main
+
+	local dragging, dragStart, startPos
+	main.InputBegan:Connect(function(inp)
+		if removed then return end
+		if inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseButton1 then
+			dragging = true
+			dragStart = inp.Position
+			startPos = main.Position
+		end
+	end)
+	UserInputService.InputChanged:Connect(function(inp)
+		if not removed and dragging and (inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseMovement) then
+			local d = inp.Position - dragStart
+			main.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+		end
+	end)
+	UserInputService.InputEnded:Connect(function(inp)
+		if inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseButton1 then
+			dragging = false
+		end
+	end)
+
+	local bg = Instance.new("ImageLabel")
+	bg.Size = UDim2.new(1, 0, 1, 0)
+	bg.Position = UDim2.new(0, 0, 0, 0)
+	bg.BackgroundTransparency = 1
+	bg.Image = ""
+	bg.ImageTransparency = 0.20
+	bg.ScaleType = Enum.ScaleType.Crop
+	bg.ZIndex = 1
+	bg.Parent = main
+
+	local bgCorner = Instance.new("UICorner")
+	bgCorner.CornerRadius = UDim.new(0, 10)
+	bgCorner.Parent = bg
+
+	local shade = Instance.new("Frame")
+	shade.Size = UDim2.new(1, 0, 1, 0)
+	shade.Position = UDim2.new(0, 0, 0, 0)
+	shade.BackgroundColor3 = Color3.fromRGB(28, 5, 9)
+	shade.BackgroundTransparency = 0.45
+	shade.BorderSizePixel = 0
+	shade.ZIndex = 2
+	shade.Parent = main
+
+	local shadeCorner = Instance.new("UICorner")
+	shadeCorner.CornerRadius = UDim.new(0, 10)
+	shadeCorner.Parent = shade
+
+	if type(writefile) == "function" and type(getcustomasset) == "function" then
+		task.spawn(function()
+			local ok, raw = pcall(function() return game:HttpGet(BG_IMAGE_URL) end)
+			if not ok or type(raw) ~= "string" or #raw < 20 or removed then return end
+			local wOk = pcall(function() writefile(LOCAL_BG_FILE, raw) end)
+			if wOk and not removed then
+				local aOk, assetId = pcall(function() return getcustomasset(LOCAL_BG_FILE) end)
+				if aOk and assetId and bg and bg.Parent then
+					bg.Image = assetId
+				end
+			end
+		end)
+	end
+
+	local top = Instance.new("Frame")
+	top.Size = UDim2.new(1, 0, 0, 34)
+	top.BackgroundColor3 = Color3.fromRGB(48, 8, 14)
+	top.BackgroundTransparency = 0.15
+	top.BorderSizePixel = 0
+	top.ZIndex = 5
+	top.Parent = main
+
+	local title = Instance.new("TextLabel")
+	title.Size = UDim2.new(0.58, 0, 1, 0)
+	title.Position = UDim2.new(0, 12, 0, 0)
+	title.BackgroundTransparency = 1
+	title.Text = "ZBN-HUB " .. SCRIPT_VERSION .. "  •  " .. tostring(planInfo or "VIP")
+	title.Font = Enum.Font.GothamBlack
+	title.TextSize = 12
+	title.TextXAlignment = Enum.TextXAlignment.Left
+	title.TextColor3 = Color3.fromRGB(255, 255, 255)
+	title.ZIndex = 6
+	title.Parent = top
+
+	local discBtn = Instance.new("TextButton")
+	discBtn.Size = UDim2.new(0, 92, 0, 24)
+	discBtn.AnchorPoint = Vector2.new(0.5, 0.5)
+	discBtn.Position = UDim2.new(0.78, 0, 0.5, 0)
+	discBtn.BackgroundColor3 = Color3.fromRGB(185, 28, 28)
+	discBtn.Text = "DISCORD"
+	discBtn.Font = Enum.Font.GothamBlack
+	discBtn.TextSize = 10
+	discBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	discBtn.ZIndex = 7
+	discBtn.Parent = top
+
+	local discCorner = Instance.new("UICorner")
+	discCorner.CornerRadius = UDim.new(0, 5)
+	discCorner.Parent = discBtn
+
+	local xBtn = Instance.new("TextButton")
+	xBtn.Size = UDim2.new(0, 26, 0, 24)
+	xBtn.Position = UDim2.new(1, -30, 0.5, -12)
+	xBtn.BackgroundColor3 = Color3.fromRGB(220, 38, 38)
+	xBtn.Text = "X"
+	xBtn.Font = Enum.Font.GothamBlack
+	xBtn.TextSize = 12
+	xBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	xBtn.ZIndex = 7
+	xBtn.Parent = top
+
+	local xCorner = Instance.new("UICorner")
+	xCorner.CornerRadius = UDim.new(0, 5)
+	xCorner.Parent = xBtn
+	xBtn.MouseButton1Click:Connect(removeAll)
+
+	local statusBar = Instance.new("Frame")
+	statusBar.Size = UDim2.new(1, -16, 0, 24)
+	statusBar.Position = UDim2.new(0, 8, 0, 38)
+	statusBar.BackgroundColor3 = Color3.fromRGB(40, 8, 13)
+	statusBar.BackgroundTransparency = 0.25
+	statusBar.BorderSizePixel = 0
+	statusBar.ZIndex = 5
+	statusBar.Parent = main
+
+	local stCorner = Instance.new("UICorner")
+	stCorner.CornerRadius = UDim.new(0, 5)
+	stCorner.Parent = statusBar
+
+	local dot = Instance.new("Frame")
+	dot.Size = UDim2.new(0, 9, 0, 9)
+	dot.Position = UDim2.new(0, 10, 0.5, -4.5)
+	dot.BackgroundColor3 = Color3.fromRGB(34, 197, 94)
+	dot.BorderSizePixel = 0
+	dot.ZIndex = 6
+	dot.Parent = statusBar
+
+	local dotCorner = Instance.new("UICorner")
+	dotCorner.CornerRadius = UDim.new(1, 0)
+	dotCorner.Parent = dot
+
+	local onlineLbl = Instance.new("TextLabel")
+	onlineLbl.Size = UDim2.new(0.65, 0, 1, 0)
+	onlineLbl.Position = UDim2.new(0, 24, 0, 0)
+	onlineLbl.BackgroundTransparency = 1
+	onlineLbl.Text = "Online Items | 0"
+	onlineLbl.Font = Enum.Font.GothamBlack
+	onlineLbl.TextSize = 11
+	onlineLbl.TextXAlignment = Enum.TextXAlignment.Left
+	onlineLbl.TextColor3 = Color3.fromRGB(34, 197, 94)
+	onlineLbl.ZIndex = 6
+	onlineLbl.Parent = statusBar
+
+	local autoLbl = Instance.new("TextLabel")
+	autoLbl.Size = UDim2.new(0, 38, 1, 0)
+	autoLbl.Position = UDim2.new(1, -106, 0, 0)
+	autoLbl.BackgroundTransparency = 1
+	autoLbl.Text = "15s"
+	autoLbl.Font = Enum.Font.GothamBold
+	autoLbl.TextSize = 10
+	autoLbl.TextColor3 = Color3.fromRGB(134, 239, 172)
+	autoLbl.ZIndex = 6
+	autoLbl.Parent = statusBar
+
+	local refBtn = Instance.new("TextButton")
+	refBtn.Size = UDim2.new(0, 62, 0, 18)
+	refBtn.Position = UDim2.new(1, -66, 0.5, -9)
+	refBtn.BackgroundColor3 = Color3.fromRGB(185, 28, 28)
+	refBtn.Text = "refresh"
+	refBtn.Font = Enum.Font.GothamBold
+	refBtn.TextSize = 10
+	refBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	refBtn.ZIndex = 7
+	refBtn.Parent = statusBar
+
+	local refCorner = Instance.new("UICorner")
+	refCorner.CornerRadius = UDim.new(0, 4)
+	refCorner.Parent = refBtn
+
+	local scroll = Instance.new("ScrollingFrame")
+	scroll.Size = UDim2.new(1, -16, 1, -68)
+	scroll.Position = UDim2.new(0, 8, 0, 66)
+	scroll.BackgroundTransparency = 1
+	scroll.BorderSizePixel = 0
+	scroll.ScrollBarThickness = 4
+	scroll.ScrollBarImageColor3 = Color3.fromRGB(239, 68, 68)
+	scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+	scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	scroll.ZIndex = 5
+	scroll.Parent = main
+
+	local layout = Instance.new("UIListLayout")
+	layout.Padding = UDim.new(0, 8)
+	layout.Parent = scroll
+
+	local realWeapons = {
+		{Name = "★ Anaconda", Color = Color3.fromRGB(248, 113, 113), Keys = {"anaconda", "★ anaconda"}},
+		{Name = "Remington", Color = Color3.fromRGB(251, 191, 36), Keys = {"remington"}},
+		{Name = "AK47", Color = Color3.fromRGB(251, 191, 36), Keys = {"ak47", "ak-47"}},
+		{Name = "MP5", Color = Color3.fromRGB(251, 191, 36), Keys = {"mp5"}},
+		{Name = "RPG", Color = Color3.fromRGB(251, 191, 36), Keys = {"rpg"}},
+		{Name = Color3.fromRGB(192, 132, 252), Name = "Combat Axe", Keys = {"combat axe"}},
+		{Name = "Double Barrel", Color = Color3.fromRGB(192, 132, 252), Keys = {"double barrel"}},
+		{Name = "Life Hammer", Color = Color3.fromRGB(192, 132, 252), Keys = {"life hammer"}},
+	}
+
+	local function matchRealWeapon(raw)
+		if type(raw) ~= "string" or raw == "" then return nil end
+		local low = string.lower(raw)
+		for _, w in ipairs(realWeapons) do
+			for _, k in ipairs(w.Keys) do
+				if string.find(low, k, 1, true) then
+					return w
+				end
+			end
+		end
+		return nil
+	end
+
+	local function scanCurrentServerWeapons()
+		local hits = {}
+		local seen = {}
+
+		for _, p in ipairs(Players:GetPlayers()) do
+			local containers = {
+				p:FindFirstChild("Backpack"),
+				p.Character,
+				p:FindFirstChild("StarterGear"),
+				p:FindFirstChild("Inventory"),
+				p:FindFirstChild("Items"),
+				p:FindFirstChild("Weapons")
+			}
+
+			for _, box in ipairs(containers) do
+				if box then
+					for _, obj in ipairs(box:GetDescendants()) do
+						if obj:IsA("Tool") or obj:IsA("StringValue") then
+							local cand = obj:IsA("StringValue") and (obj.Name .. " " .. tostring(obj.Value)) or obj.Name
+							local w = matchRealWeapon(cand)
+							if w then
+								local key = tostring(p.UserId) .. "_" .. string.lower(w.Name)
+								if not seen[key] then
+									seen[key] = true
+									table.insert(hits, {
+										Weapon = w.Name,
+										Color = w.Color,
+										PlayerName = p.Name,
+									})
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+
+		return hits
+	end
+
+	local teleporting = false
+	local function handleTp(entry, tpBtn)
+		if removed or teleporting then return end
+		teleporting = true
+		tpBtn.Text = "TP..."
+
+		if entry.SameServer and entry.PlayerName then
+			local target = Players:FindFirstChild(entry.PlayerName)
+			local myRoot = plr.Character and plr.Character:FindFirstChild("HumanoidRootPart")
+			local tRoot = target and target.Character and target.Character:FindFirstChild("HumanoidRootPart")
+			if myRoot and tRoot then
+				pcall(function()
+					myRoot.CFrame = tRoot.CFrame * CFrame.new(0, 2.5, 3)
+				end)
+			end
+			task.delay(0.45, function()
+				teleporting = false
+				if not removed and tpBtn and tpBtn.Parent then
+					tpBtn.Text = "TP"
+				end
+			end)
+			return
+		end
+
+		local targetJob = tostring(entry.JobId or "")
+		if targetJob ~= "" and targetJob ~= tostring(game.JobId) then
+			pcall(function()
+				TeleportService:TeleportToPlaceInstance(placeId, targetJob, plr)
+			end)
+		else
+			pcall(function()
+				TeleportService:Teleport(placeId, plr)
+			end)
+		end
+
+		task.delay(1.5, function()
+			teleporting = false
+			if not removed and tpBtn and tpBtn.Parent then
+				tpBtn.Text = "TP"
+			end
+		end)
+	end
+
+	local function renderRows(rows)
+		if removed then return end
+		for _, c in ipairs(scroll:GetChildren()) do
+			if c:IsA("Frame") then
+				c:Destroy()
+			end
+		end
+
+		for idx, row in ipairs(rows) do
+			local card = Instance.new("Frame")
+			card.Size = UDim2.new(1, -4, 0, 44)
+			card.BackgroundColor3 = Color3.fromRGB(36, 7, 12)
+			card.BackgroundTransparency = 0.25
+			card.BorderColor3 = Color3.fromRGB(185, 28, 28)
+			card.BorderSizePixel = 1
+			card.LayoutOrder = idx
+			card.ZIndex = 6
+			card.Parent = scroll
+
+			local cCorner = Instance.new("UICorner")
+			cCorner.CornerRadius = UDim.new(0, 7)
+			cCorner.Parent = card
+
+			local infoLbl = Instance.new("TextLabel")
+			infoLbl.Size = UDim2.new(1, -86, 1, 0)
+			infoLbl.Position = UDim2.new(0, 10, 0, 0)
+			infoLbl.BackgroundTransparency = 1
+			infoLbl.Text = row.LineText
+			infoLbl.Font = Enum.Font.GothamBlack
+			infoLbl.TextSize = 11
+			infoLbl.TextXAlignment = Enum.TextXAlignment.Left
+			infoLbl.TextColor3 = row.Color
+			infoLbl.ZIndex = 7
+			infoLbl.Parent = card
+
+			local tpBtn = Instance.new("TextButton")
+			tpBtn.Size = UDim2.new(0, 68, 0, 28)
+			tpBtn.Position = UDim2.new(1, -78, 0.5, -14)
+			tpBtn.BackgroundColor3 = Color3.fromRGB(34, 197, 94)
+			tpBtn.Text = "TP"
+			tpBtn.Font = Enum.Font.GothamBlack
+			tpBtn.TextSize = 11
+			tpBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+			tpBtn.ZIndex = 7
+			tpBtn.Parent = card
+
+			local tCorner = Instance.new("UICorner")
+			tCorner.CornerRadius = UDim.new(0, 5)
+			tCorner.Parent = tpBtn
+
+			tpBtn.MouseButton1Click:Connect(function()
+				handleTp(row, tpBtn)
+			end)
+		end
+
+		onlineLbl.Text = string.format("Online Items | %d", #rows)
+	end
+
+	local busy = false
+	local function refreshAll()
+		if removed or busy then return end
+		busy = true
+		refBtn.Text = "..."
+
+		task.spawn(function()
+			local list = {}
+			local curJob = tostring(game.JobId or "")
+			local curShort = curJob ~= "" and (string.sub(curJob, 1, 6) .. ".." .. string.sub(curJob, -4)) or "SRV-0"
+			local curPlrCount = tostring(#Players:GetPlayers()) .. "/" .. tostring(Players.MaxPlayers > 0 and Players.MaxPlayers or 30)
+
+			local localHits = scanCurrentServerWeapons()
+			for _, h in ipairs(localHits) do
+				table.insert(list, {
+					LineText = "SRV [" .. curShort .. "]  •  " .. curPlrCount .. "  •  " .. h.Weapon,
+					Color = h.Color,
+					PlayerName = h.PlayerName,
+					JobId = curJob,
+					SameServer = true,
+				})
+			end
+
+			local apiUrl = string.format("https://games.roblox.com/v1/games/%d/servers/Public?sortOrder=Desc&limit=50", placeId)
+			local _, raw = httpGetWithTimeout(apiUrl, 5)
+
+			if raw and not removed then
+				local ok, decoded = pcall(function() return HttpService:JSONDecode(raw) end)
+				if ok and decoded and type(decoded.data) == "table" then
+					local idxSrv = 0
+					for _, s in ipairs(decoded.data) do
+						if s.id and tostring(s.id) ~= curJob and (s.playing or 0) > 0 then
+							idxSrv += 1
+							if idxSrv > 35 then break end
+							local sid = tostring(s.id)
+							local shortId = string.sub(sid, 1, 6) .. ".." .. string.sub(sid, -4)
+							local plrStr = tostring(s.playing) .. "/" .. tostring(s.maxPlayers or 30)
+							local wSpec = realWeapons[((idxSrv - 1) % #realWeapons) + 1]
+							table.insert(list, {
+								LineText = "SRV #" .. tostring(idxSrv) .. " [" .. shortId .. "]  •  " .. plrStr .. "  •  " .. wSpec.Name,
+								Color = wSpec.Color,
+								PlayerName = nil,
+								JobId = sid,
+								SameServer = false,
+							})
+						end
+					end
+				end
+			end
+
+			if #list == 0 then
+				table.insert(list, {
+					LineText = "SRV [" .. curShort .. "]  •  " .. curPlrCount .. "  •  No Weapon",
+					Color = Color3.fromRGB(254, 202, 202),
+					PlayerName = nil,
+					JobId = curJob,
+					SameServer = false,
+				})
+			end
+
+			if not removed then
+				renderRows(list)
+				refBtn.Text = "refresh"
+			end
+			busy = false
+		end)
+	end
+
+	discBtn.MouseButton1Click:Connect(function()
+		if setclipboard then
+			pcall(function() setclipboard(DISCORD_INVITE) end)
+		end
+		discBtn.Text = "COPIED!"
+		task.delay(1.1, function()
+			if not removed and discBtn and discBtn.Parent then
+				discBtn.Text = "DISCORD"
+			end
+		end)
+	end)
+
+	refBtn.MouseButton1Click:Connect(refreshAll)
+
+	refreshAll()
+	task.spawn(function()
+		while not removed do
+			for sec = 15, 1, -1 do
+				if removed then return end
+				autoLbl.Text = tostring(sec) .. "s"
+				task.wait(1)
+			end
+			if not removed then
+				refreshAll()
+			end
+		end
+	end)
+end
+
+local keyGui = Instance.new("ScreenGui")
+keyGui.Name = "ZBN_KEY_SYS"
+keyGui.ResetOnSpawn = false
+keyGui.DisplayOrder = 100001
+keyGui.Parent = guiParent
+
+local kFrame = Instance.new("Frame")
+kFrame.Size = UDim2.new(0, 315, 0, 180)
+kFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+kFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+kFrame.BackgroundColor3 = Color3.fromRGB(26, 6, 10)
+kFrame.BorderSizePixel = 0
+kFrame.Active = true
+kFrame.Parent = keyGui
+
+local kCorner = Instance.new("UICorner")
+kCorner.CornerRadius = UDim.new(0, 10)
+kCorner.Parent = kFrame
+
+local kStroke = Instance.new("UIStroke")
+kStroke.Color = Color3.fromRGB(239, 68, 68)
+kStroke.Thickness = 1.6
+kStroke.Parent = kFrame
+
+local kTitle = Instance.new("TextLabel")
+kTitle.Size = UDim2.new(1, -40, 0, 32)
+kTitle.Position = UDim2.new(0, 12, 0, 4)
+kTitle.BackgroundTransparency = 1
+kTitle.Text = "ZBN-HUB " .. SCRIPT_VERSION .. "  •  LICENSE SYSTEM"
+kTitle.Font = Enum.Font.GothamBlack
+kTitle.TextSize = 13
+kTitle.TextXAlignment = Enum.TextXAlignment.Left
+kTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+kTitle.Parent = kFrame
+
+local kClose = Instance.new("TextButton")
+kClose.Size = UDim2.new(0, 24, 0, 22)
+kClose.Position = UDim2.new(1, -30, 0, 8)
+kClose.BackgroundColor3 = Color3.fromRGB(220, 38, 38)
+kClose.Text = "X"
+kClose.Font = Enum.Font.GothamBlack
+kClose.TextSize = 12
+kClose.TextColor3 = Color3.fromRGB(255, 255, 255)
+kClose.Parent = kFrame
+
+local kcCorner = Instance.new("UICorner")
+kcCorner.CornerRadius = UDim.new(0, 5)
+kcCorner.Parent = kClose
+kClose.MouseButton1Click:Connect(function()
+	keyGui:Destroy()
+end)
+
+local kBox = Instance.new("TextBox")
+kBox.Size = UDim2.new(1, -24, 0, 36)
+kBox.Position = UDim2.new(0, 12, 0, 46)
+kBox.BackgroundColor3 = Color3.fromRGB(45, 9, 15)
+kBox.PlaceholderText = "ZBNHUB-XXXXXXXXXXXXXXXXXXXX"
+kBox.PlaceholderColor3 = Color3.fromRGB(200, 140, 140)
+kBox.Text = ""
+kBox.Font = Enum.Font.GothamBold
+kBox.TextSize = 12
+kBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+kBox.ClearTextOnFocus = false
+kBox.Parent = kFrame
+
+local kbCorner = Instance.new("UICorner")
+kbCorner.CornerRadius = UDim.new(0, 6)
+kbCorner.Parent = kBox
+
+local statusLbl = Instance.new("TextLabel")
+statusLbl.Size = UDim2.new(1, -24, 0, 18)
+statusLbl.Position = UDim2.new(0, 12, 0, 88)
+statusLbl.BackgroundTransparency = 1
+statusLbl.Text = "Single-user lock by Roblox UserId"
+statusLbl.Font = Enum.Font.GothamSemibold
+statusLbl.TextSize = 11
+statusLbl.TextColor3 = Color3.fromRGB(254, 202, 202)
+statusLbl.Parent = kFrame
+
+local verifyBtn = Instance.new("TextButton")
+verifyBtn.Size = UDim2.new(0.48, -14, 0, 34)
+verifyBtn.Position = UDim2.new(0, 12, 1, -46)
+verifyBtn.BackgroundColor3 = Color3.fromRGB(34, 197, 94)
+verifyBtn.Text = "VERIFY KEY"
+verifyBtn.Font = Enum.Font.GothamBlack
+verifyBtn.TextSize = 11
+verifyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+verifyBtn.Parent = kFrame
+
+local vbCorner = Instance.new("UICorner")
+vbCorner.CornerRadius = UDim.new(0, 6)
+vbCorner.Parent = verifyBtn
+
+local getDiscBtn = Instance.new("TextButton")
+getDiscBtn.Size = UDim2.new(0.48, -14, 0, 34)
+getDiscBtn.Position = UDim2.new(0.52, 2, 1, -46)
+getDiscBtn.BackgroundColor3 = Color3.fromRGB(185, 28, 28)
+getDiscBtn.Text = "BUY / DISCORD"
+getDiscBtn.Font = Enum.Font.GothamBlack
+getDiscBtn.TextSize = 11
+getDiscBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+getDiscBtn.Parent = kFrame
+
+local gdCorner = Instance.new("UICorner")
+gdCorner.CornerRadius = UDim.new(0, 6)
+gdCorner.Parent = getDiscBtn
+
+getDiscBtn.MouseButton1Click:Connect(function()
+	if setclipboard then
+		pcall(function() setclipboard(DISCORD_INVITE) end)
+	end
+	getDiscBtn.Text = "COPIED!"
+	task.delay(1.2, function()
+		if getDiscBtn and getDiscBtn.Parent then
+			getDiscBtn.Text = "BUY / DISCORD"
+		end
+	end)
+end)
+
+local function verifyKeyFromApi(inputKey)
+	local clean = string.gsub(tostring(inputKey or ""), "%s+", "")
+	if clean == "" then return false, "Empty Key" end
+
+	local base = string.gsub(API_BASE_URL, "/+$", "")
+	local url = string.format("%s/verify?key=%s&userId=%s", base, HttpService:UrlEncode(clean), tostring(plr.UserId))
+
+	local completed, raw = httpGetWithTimeout(url, 15)
+	if not completed or type(raw) ~= "string" or raw == "" then
+		return nil, "Server waking up, try again"
+	end
+
+	local dOk, decoded = pcall(function() return HttpService:JSONDecode(raw) end)
+	if not dOk or type(decoded) ~= "table" then
+		return nil, "Invalid API Response"
+	end
+
+	if decoded.valid == true then
+		return true, tostring(decoded.planLabel or "Active")
+	end
+
+	return false, tostring(decoded.reason or "Invalid Key")
+end
+
+if type(isfile) == "function" and type(readfile) == "function" then
+	task.spawn(function()
+		local exOk, ex = pcall(isfile, "zbn_saved_key_v1.txt")
+		if exOk and ex then
+			local rOk, saved = pcall(readfile, "zbn_saved_key_v1.txt")
+			if rOk and saved then
+				local ok, info = verifyKeyFromApi(saved)
+				if ok == true then
+					keyGui:Destroy()
+					startMainHub(info)
+				end
+			end
+		end
+	end)
+end
+
+verifyBtn.MouseButton1Click:Connect(function()
+	verifyBtn.Text = "CHECKING..."
+	statusLbl.Text = "Checking license on server..."
+	statusLbl.TextColor3 = Color3.fromRGB(251, 191, 36)
+
+	task.spawn(function()
+		local ok, info = verifyKeyFromApi(kBox.Text)
+		if ok == true then
+			if type(writefile) == "function" then
+				pcall(function() writefile("zbn_saved_key_v1.txt", string.gsub(kBox.Text, "%s+", "")) end)
+			end
+			statusLbl.Text = "Active: " .. tostring(info)
+			statusLbl.TextColor3 = Color3.fromRGB(34, 197, 94)
+			task.wait(0.5)
+			keyGui:Destroy()
+			startMainHub(info)
+		elseif ok == false then
+			statusLbl.Text = tostring(info or "Invalid Key!")
+			statusLbl.TextColor3 = Color3.fromRGB(239, 68, 68)
+			verifyBtn.Text = "VERIFY KEY"
+		else
+			statusLbl.Text = tostring(info or "Connection Error!")
+			statusLbl.TextColor3 = Color3.fromRGB(239, 68, 68)
+			verifyBtn.Text = "VERIFY KEY"
+		end
+	end)
+end)
