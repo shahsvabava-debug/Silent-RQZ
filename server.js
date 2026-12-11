@@ -18,27 +18,9 @@ const DURATIONS = {
 
 function loadDb() {
   if (!fs.existsSync(DB_FILE)) {
-    const initial = {
-      keys: {
-        "ZBNHUB-TEST1234567890": {
-          plan: "PERM",
-          usedBy: null,
-          activatedAt: null,
-        },
-        "ZBNHUB-VIP2D0000000001": {
-          plan: "2D",
-          usedBy: null,
-          activatedAt: null,
-        },
-        "ZBNHUB-VIP7D0000000002": {
-          plan: "7D",
-          usedBy: null,
-          activatedAt: null,
-        },
-      },
-    };
-    fs.writeFileSync(DB_FILE, JSON.stringify(initial, null, 2));
-    return initial;
+    const empty = { keys: {} };
+    fs.writeFileSync(DB_FILE, JSON.stringify(empty, null, 2));
+    return empty;
   }
   return JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
 }
@@ -60,7 +42,7 @@ app.get("/verify", (req, res) => {
   }
 
   const db = loadDb();
-  const entry = db.keys[key];
+  const entry = db.keys && db.keys[key];
 
   if (!entry) {
     return res.json({ valid: false, reason: "Invalid Key" });
