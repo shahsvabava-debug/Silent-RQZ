@@ -14,6 +14,7 @@ const DURATIONS = {
   "7D": 7 * 86400,
   "3D": 3 * 86400,
   "2D": 2 * 86400,
+  "1D": 1 * 86400,
 };
 
 function findKeyFiles(dir, depth = 0, found = []) {
@@ -41,6 +42,7 @@ function detectPlanFromKeyName(keyName) {
   if (up.includes("-7D-") || up.endsWith("-7D")) return "7D";
   if (up.includes("-3D-") || up.endsWith("-3D")) return "3D";
   if (up.includes("-2D-") || up.endsWith("-2D")) return "2D";
+  if (up.includes("-1D-") || up.endsWith("-1D")) return "1D";
   return "PERM";
 }
 
@@ -61,9 +63,10 @@ function loadKeysMap() {
       const clean = line.trim();
       if (!clean || clean.startsWith("#") || clean.startsWith("//")) continue;
 
-      const colonParts = clean.split(":");
-      const firstPart = String(colonParts[0] || "").trim();
-      const explicitPlan = colonParts[1] ? String(colonParts[1]).trim().toUpperCase() : null;
+      const parts = clean.split(":");
+      const firstPart = String(parts[0] || "").trim();
+      const explicitPlan = parts[1] ? String(parts[1]).trim().toUpperCase() : null;
+      const modePart = parts[2] ? String(parts[2]).trim().toUpperCase() : "";
 
       const tokenMatch = firstPart.match(/[A-Za-z0-9_-]{6,}/);
       const keyToken = tokenMatch ? tokenMatch[0] : firstPart;
@@ -73,7 +76,17 @@ function loadKeysMap() {
           explicitPlan && DURATIONS.hasOwnProperty(explicitPlan)
             ? explicitPlan
             : detectPlanFromKeyName(keyToken);
-        map[keyToken] = plan;
+
+        const isShared =
+          modePart === "ALL" ||
+          modePart === "PUBLIC" ||
+          keyToken.toUpperCase().includes("-ALL-");
+
+        map[keyToken] = {
+          plan,
+          shared: isShared,
+          maxUsers: isShared ? 10000 : 1,
+        };
       }
     }
   }
@@ -112,47 +125,79 @@ app.get("/verify", (req, res) => {
   }
 
   const keysMap = loadKeysMap();
-  const plan = keysMap[key];
+  const keyCfg = keysMap[key];
 
-  if (!plan) {
+  if (!keyCfg) {
     return res.json({ valid: false, reason: "Invalid Key" });
   }
 
   const state = loadState();
-  const record = state[key];
-
-  if (record && record.usedBy && String(record.usedBy) !== userId) {
-    return res.json({ valid: false, reason: "Key already used by another user!" });
-  }
-
+  let record = state[key];
   const now = Math.floor(Date.now() / 1000);
 
-  if (!record || !record.usedBy) {
-    state[key] = {
-      usedBy: userId,
+  if (!record) {
+    record = {
       activatedAt: now,
+      usedBy: keyCfg.shared ? null : userId,
+      users: keyCfg.shared ? [userId] : [userId],
     };
+    state[key] = record;
     saveState(state);
+  } else {
+    if (!record.activatedAt) {
+      record.activatedAt = now;
+    }
+    if (!Array.isArray(record.users)) {
+      record.users = record.usedBy ? [String(record.usedBy)] : [];
+    }
+
+    if (!keyCfg.shared) {
+      if (record.usedBy && String(record.usedBy) !== userId) {
+        return res.json({ valid: false, reason: "Key already used by another user!" });
+      }
+      if (!record.usedBy) {
+        record.usedBy = userId;
+      }
+      if (!record.users.includes(userId)) {
+        record.users.push(userId);
+      }
+      saveState(state);
+    } else {
+      if (!record.users.includes(userId)) {
+        if (record.users.length >= keyCfg.maxUsers) {
+          return res.json({ valid: false, reason: "Key max users reached (10000)" });
+        }
+        record.users.push(userId);
+        saveState(state);
+      }
+    }
   }
 
+  const plan = keyCfg.plan;
   const limit = DURATIONS[plan];
+
   if (!limit) {
-    return res.json({ valid: true, planLabel: "Permanent" });
+    return res.json({
+      valid: true,
+      planLabel: keyCfg.shared ? `Permanent (ALL • ${record.users.length}/10000)` : "Permanent",
+    });
   }
 
-  const activatedAt = Number((state[key] && state[key].activatedAt) || now);
+  const activatedAt = Number(record.activatedAt || now);
   const remaining = activatedAt + limit - now;
 
   if (remaining <= 0) {
-    return res.json({ valid: false, reason: "Key Expired" });
+    return res.json({ valid: false, reason: "Key Expired (1D)" });
   }
 
-  const days = Math.floor(remaining / 86400);
-  const hours = Math.floor((remaining % 86400) / 3600);
+  const hours = Math.floor(remaining / 3600);
+  const mins = Math.floor((remaining % 3600) / 60);
 
   return res.json({
     valid: true,
-    planLabel: `${plan} (${days}d ${hours}h left)`,
+    planLabel: keyCfg.shared
+      ? `1D ALL (${hours}h ${mins}m left • ${record.users.length}/10000)`
+      : `${plan} (${hours}h ${mins}m left)`,
   });
 });
 
