@@ -8,6 +8,11 @@ app.use(express.json());
 const PORT = process.env.PORT || 3000;
 const STATE_FILE = "/tmp/used_keys_state.json";
 
+// إيقاف مفتاح الـ 10,000 شخص تحديداً فقط
+const BLOCKED_10K_KEYS = new Set([
+  "ZBNHUB-ALL-1D-VIP2026",
+]);
+
 const DURATIONS = {
   PERM: null,
   "30D": 30 * 86400,
@@ -72,20 +77,19 @@ function loadKeysMap() {
       const keyToken = tokenMatch ? tokenMatch[0] : firstPart;
 
       if (keyToken && keyToken.length >= 6) {
+        // تجاهل مفتاح الـ 10,000 شخص أو أي سطر بصيغة ALL/PUBLIC
+        if (BLOCKED_10K_KEYS.has(keyToken)) continue;
+        if (modePart === "ALL" || modePart === "PUBLIC") continue;
+
         const plan =
           explicitPlan && DURATIONS.hasOwnProperty(explicitPlan)
             ? explicitPlan
             : detectPlanFromKeyName(keyToken);
 
-        const isShared =
-          modePart === "ALL" ||
-          modePart === "PUBLIC" ||
-          keyToken.toUpperCase().includes("-ALL-");
-
         map[keyToken] = {
           plan,
-          shared: isShared,
-          maxUsers: isShared ? 10000 : 1,
+          shared: false,
+          maxUsers: 1,
         };
       }
     }
@@ -124,6 +128,10 @@ app.get("/verify", (req, res) => {
     return res.json({ valid: false, reason: "Missing key or userId" });
   }
 
+  if (BLOCKED_10K_KEYS.has(key)) {
+    return res.json({ valid: false, reason: "Public 10K Key Disabled" });
+  }
+
   const keysMap = loadKeysMap();
   const keyCfg = keysMap[key];
 
@@ -138,8 +146,8 @@ app.get("/verify", (req, res) => {
   if (!record) {
     record = {
       activatedAt: now,
-      usedBy: keyCfg.shared ? null : userId,
-      users: keyCfg.shared ? [userId] : [userId],
+      usedBy: userId,
+      users: [userId],
     };
     state[key] = record;
     saveState(state);
@@ -147,30 +155,18 @@ app.get("/verify", (req, res) => {
     if (!record.activatedAt) {
       record.activatedAt = now;
     }
+    if (record.usedBy && String(record.usedBy) !== userId) {
+      return res.json({ valid: false, reason: "Key already used by another user!" });
+    }
+    if (!record.usedBy) {
+      record.usedBy = userId;
+    }
     if (!Array.isArray(record.users)) {
-      record.users = record.usedBy ? [String(record.usedBy)] : [];
+      record.users = [userId];
+    } else if (!record.users.includes(userId)) {
+      record.users.push(userId);
     }
-
-    if (!keyCfg.shared) {
-      if (record.usedBy && String(record.usedBy) !== userId) {
-        return res.json({ valid: false, reason: "Key already used by another user!" });
-      }
-      if (!record.usedBy) {
-        record.usedBy = userId;
-      }
-      if (!record.users.includes(userId)) {
-        record.users.push(userId);
-      }
-      saveState(state);
-    } else {
-      if (!record.users.includes(userId)) {
-        if (record.users.length >= keyCfg.maxUsers) {
-          return res.json({ valid: false, reason: "Key max users reached (10000)" });
-        }
-        record.users.push(userId);
-        saveState(state);
-      }
-    }
+    saveState(state);
   }
 
   const plan = keyCfg.plan;
@@ -179,7 +175,7 @@ app.get("/verify", (req, res) => {
   if (!limit) {
     return res.json({
       valid: true,
-      planLabel: keyCfg.shared ? `Permanent (ALL • ${record.users.length}/10000)` : "Permanent",
+      planLabel: "Permanent",
     });
   }
 
@@ -187,7 +183,7 @@ app.get("/verify", (req, res) => {
   const remaining = activatedAt + limit - now;
 
   if (remaining <= 0) {
-    return res.json({ valid: false, reason: "Key Expired (1D)" });
+    return res.json({ valid: false, reason: "Key Expired" });
   }
 
   const hours = Math.floor(remaining / 3600);
@@ -195,9 +191,7 @@ app.get("/verify", (req, res) => {
 
   return res.json({
     valid: true,
-    planLabel: keyCfg.shared
-      ? `1D ALL (${hours}h ${mins}m left • ${record.users.length}/10000)`
-      : `${plan} (${hours}h ${mins}m left)`,
+    planLabel: `${plan} (${hours}h ${mins}m left)`,
   });
 });
 
