@@ -6,7 +6,7 @@ const app = express();
 app.use(express.json());
 
 const PORT = process.env.PORT || 3000;
-const DB_FILE = path.join(__dirname, "licenses.json");
+const STATE_FILE = "/tmp/used_keys_state.json";
 
 const DURATIONS = {
   PERM: null,
@@ -16,21 +16,91 @@ const DURATIONS = {
   "2D": 2 * 86400,
 };
 
-function loadDb() {
-  if (!fs.existsSync(DB_FILE)) {
-    const empty = { keys: {} };
-    fs.writeFileSync(DB_FILE, JSON.stringify(empty, null, 2));
-    return empty;
+function findKeyFiles(dir, depth = 0, found = []) {
+  if (depth > 2 || !fs.existsSync(dir)) return found;
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    if (entry.name === "node_modules" || entry.name.startsWith(".git")) continue;
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      findKeyFiles(fullPath, depth + 1, found);
+    } else if (
+      entry.name === "keys" ||
+      entry.name === "keys.txt" ||
+      entry.name.toLowerCase().includes("key")
+    ) {
+      found.push(fullPath);
+    }
   }
-  return JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
+  return found;
 }
 
-function saveDb(data) {
-  fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+function detectPlanFromKeyName(keyName) {
+  const up = keyName.toUpperCase();
+  if (up.includes("-30D-") || up.endsWith("-30D")) return "30D";
+  if (up.includes("-7D-") || up.endsWith("-7D")) return "7D";
+  if (up.includes("-3D-") || up.endsWith("-3D")) return "3D";
+  if (up.includes("-2D-") || up.endsWith("-2D")) return "2D";
+  return "PERM";
+}
+
+function loadKeysMap() {
+  const map = {};
+  const files = findKeyFiles(__dirname);
+
+  for (const filePath of files) {
+    let raw = "";
+    try {
+      raw = fs.readFileSync(filePath, "utf8");
+    } catch {
+      continue;
+    }
+
+    const lines = raw.split(/\r?\n/);
+    for (const line of lines) {
+      const clean = line.trim();
+      if (!clean || clean.startsWith("#") || clean.startsWith("//")) continue;
+
+      const colonParts = clean.split(":");
+      const firstPart = String(colonParts[0] || "").trim();
+      const explicitPlan = colonParts[1] ? String(colonParts[1]).trim().toUpperCase() : null;
+
+      const tokenMatch = firstPart.match(/[A-Za-z0-9_-]{6,}/);
+      const keyToken = tokenMatch ? tokenMatch[0] : firstPart;
+
+      if (keyToken && keyToken.length >= 6) {
+        const plan =
+          explicitPlan && DURATIONS.hasOwnProperty(explicitPlan)
+            ? explicitPlan
+            : detectPlanFromKeyName(keyToken);
+        map[keyToken] = plan;
+      }
+    }
+  }
+
+  return map;
+}
+
+function loadState() {
+  if (!fs.existsSync(STATE_FILE)) return {};
+  try {
+    return JSON.parse(fs.readFileSync(STATE_FILE, "utf8"));
+  } catch {
+    return {};
+  }
+}
+
+function saveState(state) {
+  fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
 }
 
 app.get("/", (req, res) => {
-  res.json({ ok: true, service: "ZBN-HUB License API" });
+  const keysMap = loadKeysMap();
+  res.json({
+    ok: true,
+    service: "ZBN-HUB License API",
+    loadedKeysCount: Object.keys(keysMap).length,
+  });
 });
 
 app.get("/verify", (req, res) => {
@@ -41,34 +111,37 @@ app.get("/verify", (req, res) => {
     return res.json({ valid: false, reason: "Missing key or userId" });
   }
 
-  const db = loadDb();
-  const entry = db.keys && db.keys[key];
+  const keysMap = loadKeysMap();
+  const plan = keysMap[key];
 
-  if (!entry) {
+  if (!plan) {
     return res.json({ valid: false, reason: "Invalid Key" });
   }
 
-  if (entry.usedBy && String(entry.usedBy) !== userId) {
+  const state = loadState();
+  const record = state[key];
+
+  if (record && record.usedBy && String(record.usedBy) !== userId) {
     return res.json({ valid: false, reason: "Key already used by another user!" });
   }
 
   const now = Math.floor(Date.now() / 1000);
 
-  if (!entry.usedBy) {
-    entry.usedBy = userId;
-    entry.activatedAt = now;
-    saveDb(db);
+  if (!record || !record.usedBy) {
+    state[key] = {
+      usedBy: userId,
+      activatedAt: now,
+    };
+    saveState(state);
   }
 
-  const plan = String(entry.plan || "PERM").toUpperCase();
   const limit = DURATIONS[plan];
-
   if (!limit) {
     return res.json({ valid: true, planLabel: "Permanent" });
   }
 
-  const expiresAt = Number(entry.activatedAt || now) + limit;
-  const remaining = expiresAt - now;
+  const activatedAt = Number((state[key] && state[key].activatedAt) || now);
+  const remaining = activatedAt + limit - now;
 
   if (remaining <= 0) {
     return res.json({ valid: false, reason: "Key Expired" });
