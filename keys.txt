@@ -34,3 +34,5 @@
     "ZBNHUB-2D-F010-Y4Z9": { "plan": "2D", "usedBy": null, "activatedAt": null }
   }
 }
+
+ZBNHUB-ALL-1D-VIP2026:1D:ALL
