@@ -1,5 +1,36 @@
-ZBNHUB-k9P4xM2vL8qR7wN3tY6zB1c|PERM
-ZBNHUB-m4Q9wE2rT7yU1iO5aS8dF3g|30D
-ZBNHUB-h7N3bV6cX1zL9kJ4hG2fD5s|7D
-ZBNHUB-p2C8xZ5lK9jH3gF6dS1aQ4w|3D
-ZBNHUB-r6T4eW9qP2oI7uY1tR5eM8n|2D
+{
+  "keys": {
+    "ZBNHUB-PERM-A101-K9X2": { "plan": "PERM", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-PERM-B202-M4L8": { "plan": "PERM", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-PERM-C303-P7Q5": { "plan": "PERM", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-PERM-D404-R2W9": { "plan": "PERM", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-PERM-E505-T6Y3": { "plan": "PERM", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-PERM-F606-V8N1": { "plan": "PERM", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-PERM-G707-X3B7": { "plan": "PERM", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-PERM-H808-Z5C4": { "plan": "PERM", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-PERM-J909-D1F6": { "plan": "PERM", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-PERM-K010-G9H2": { "plan": "PERM", "usedBy": null, "activatedAt": null },
+
+    "ZBNHUB-30D-L111-J4K7": { "plan": "30D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-30D-M222-L8M3": { "plan": "30D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-30D-N333-N2P9": { "plan": "30D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-30D-P444-Q6R5": { "plan": "30D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-30D-Q555-S1T8": { "plan": "30D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-30D-R666-U5V2": { "plan": "30D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-30D-S777-W9X6": { "plan": "30D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-30D-T888-Y3Z4": { "plan": "30D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-30D-U999-A7B1": { "plan": "30D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-30D-V000-C4D8": { "plan": "30D", "usedBy": null, "activatedAt": null },
+
+    "ZBNHUB-2D-W101-E2F5": { "plan": "2D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-2D-X202-G6H9": { "plan": "2D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-2D-Y303-J1K3": { "plan": "2D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-2D-Z404-L5M7": { "plan": "2D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-2D-A505-N9P2": { "plan": "2D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-2D-B606-Q3R6": { "plan": "2D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-2D-C707-S7T1": { "plan": "2D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-2D-D808-U2V4": { "plan": "2D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-2D-E909-W6X8": { "plan": "2D", "usedBy": null, "activatedAt": null },
+    "ZBNHUB-2D-F010-Y4Z9": { "plan": "2D", "usedBy": null, "activatedAt": null }
+  }
+}
