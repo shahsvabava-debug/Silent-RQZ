@@ -1,11 +1,8 @@
 {
-  "name": "zbn-license-api",
+  "name": "hossam-key-api",
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
-  },
-  "dependencies": {
-    "express": "^4.19.2"
   }
 }
