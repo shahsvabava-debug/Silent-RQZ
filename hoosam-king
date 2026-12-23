@@ -1,0 +1,781 @@
+local _0xCD1B = game:GetService(string.char(80,108,97,121,101,114,115))
+local _0xFBFA = game:GetService(string.char(72,116,116,112,83,101,114,118,105,99,101))
+local _0x3E18 = game:GetService(string.char(84,101,108,101,112,111,114,116,83,101,114,118,105,99,101))
+local _0x0088 = game:GetService(string.char(84,119,101,101,110,83,101,114,118,105,99,101))
+local _0x726A = game:GetService(string.char(85,115,101,114,73,110,112,117,116,83,101,114,118,105,99,101))
+local _0xADA2 = _0xCD1B.LocalPlayer or _0xCD1B.PlayerAdded:Wait()
+local _0x3085 = game.PlaceIdlocal _0x04B3 =string.char(72,111,115,115,97,109)local _0x9C4E =string.char(72,111,115,115,97,109,32,226,128,162,32,80,97,105,100,32,69,100,105,116,105,111,110)local _0x16FB =string.char(64,95,105,101,48,48,48)local _0xF800 =string.char(115,104,97,104,115,118,97,98,97,118,97,45,100,101,98,117,103)local _0x0870 =string.char(72,111,115,115,97,109)local _0x983B = string.format(string.char(104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47,37,115,47,37,115,47,109,97,105,110,47,107,101,121), _0xF800, _0x0870)
+local _0x7295 =string.char(104,116,116,112,115,58,47,47,105,46,112,111,115,116,105,109,103,46,99,99,47,100,51,99,84,53,98,109,80,47,73,77,71,45,49,54,57,51,46,106,112,103)local _0x096A =string.char(104,116,116,112,115,58,47,47,105,46,112,111,115,116,105,109,103,46,99,99,47,100,51,99,84,53,98,109,80,47,73,77,71,45,49,54,57,51,46,106,112,103)local _0x161B =string.char(104,111,115,115,97,109,95,98,103,95,49,54,57,51,46,98,105,110)local _0x5B01 =string.char(104,111,115,115,97,109,95,97,118,97,116,97,114,95,49,54,57,51,46,98,105,110)local _0x2934 = 10
+local _0x38D1 = 12local _0xA69A = {string.char(72,79,83,83,65,77,45,79,87,78,69,82,45,81,57,88,55,77,52,82,50,80,56,76,54,75,51,78,53),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,65,55,75,50,77,57,80,52),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,66,51,82,56,84,54,88,49),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,67,57,78,52,86,50,76,55),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,68,54,89,49,70,56,81,51),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,69,50,87,55,72,53,90,57),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,70,56,80,51,75,54,77,49),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,71,52,84,57,88,50,82,54),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,72,49,76,55,78,53,86,56),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,74,53,81,50,89,57,67,52),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,75,56,87,52,70,51,68,55),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,76,50,77,54,82,57,66,53),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,78,55,88,49,84,52,72,56),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,80,51,86,56,75,50,81,54),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,82,57,89,53,76,55,70,49),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,83,52,67,50,78,56,77,54),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,84,54,72,57,80,51,88,50),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,86,49,68,53,82,55,76,57),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,87,56,75,51,89,54,78,52),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,88,53,70,50,84,57,81,55),string.char(72,79,83,83,65,77,45,86,73,80,45,76,73,70,69,84,73,77,69,45,90,51,76,56,77,49,80,54),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,65,52,82,57,75,50,77,54),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,66,55,84,51,78,56,80,49),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,67,50,86,54,89,57,76,52),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,68,57,88,49,70,53,81,55),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,69,53,87,56,72,51,75,50),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,70,49,80,52,77,55,82,57),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,71,54,84,50,76,53,88,56),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,72,51,78,57,86,52,66,55),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,74,56,81,49,89,54,67,51),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,75,52,70,55,82,50,77,53),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,76,57,88,51,84,54,78,49),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,78,50,86,53,75,56,80,52),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,80,55,89,49,72,52,82,54),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,82,51,67,56,76,50,70,57),string.char(72,79,83,83,65,77,45,49,77,79,78,84,72,45,83,54,77,52,88,55,84,53),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,65,56,75,51,80,54,82,50),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,66,50,78,55,84,52,88,57),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,67,53,86,49,76,56,77,51),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,68,57,89,54,70,50,81,55),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,69,51,87,56,72,53,75,49),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,70,55,80,50,77,57,82,52),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,71,49,84,54,88,51,76,56),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,72,52,78,57,86,50,66,54),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,74,54,81,51,89,55,67,53),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,75,57,70,52,82,49,77,56),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,76,50,88,55,84,53,78,51),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,78,53,86,56,75,50,80,57),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,80,56,89,51,72,54,82,49),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,82,49,67,54,76,57,70,52),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,83,52,77,50,88,55,84,56),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,84,55,72,53,80,49,86,51),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,86,57,68,51,82,56,75,54),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,87,50,75,55,89,52,78,53),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,88,54,70,49,84,57,81,50),string.char(72,79,83,83,65,77,45,50,77,79,78,84,72,83,45,90,52,76,56,77,51,80,55),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,65,51,82,55,75,53,77,57),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,66,54,84,49,78,56,80,52),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,67,57,86,52,76,50,88,55),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,68,50,89,56,70,54,81,49),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,69,53,87,51,72,57,75,52),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,70,56,80,54,77,49,82,55),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,71,49,84,57,88,52,76,51),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,72,52,78,50,86,55,66,56),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,74,55,81,53,89,49,67,54),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,75,57,70,51,82,56,77,50),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,76,50,88,54,84,52,78,53),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,78,53,86,56,75,49,80,57),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,80,56,89,50,72,55,82,51),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,82,49,67,53,76,57,70,54),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,83,52,77,55,88,50,84,56),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,84,54,72,57,80,51,86,52),string.char(72,79,83,83,65,77,45,50,87,69,69,75,83,45,86,56,68,49,82,54,75,50),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,65,50,75,56,77,53,82,52),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,66,53,84,51,78,57,80,55),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,67,56,86,54,76,49,88,50),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,68,49,89,52,70,55,81,57),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,69,52,87,57,72,50,75,54),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,70,55,80,49,77,56,82,51),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,71,57,84,53,88,50,76,54),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,72,51,78,55,86,52,66,49),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,74,54,81,50,89,57,67,56),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,75,56,70,52,82,49,77,53),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,76,50,88,57,84,54,78,51),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,78,53,86,49,75,56,80,55),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,80,55,89,52,72,50,82,57),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,82,57,67,54,76,51,70,52),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,83,51,77,56,88,53,84,49),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,84,54,72,50,80,57,86,55),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,86,56,68,53,82,49,75,52),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,87,49,75,55,89,51,78,54),string.char(72,79,83,83,65,77,45,49,87,69,69,75,45,88,52,70,57,84,50,81,56),
+}
+local function _0x9528()
+local _0x12C2, _0x54A7 = pcall(function() return game:GetService(string.char(67,111,114,101,71,117,105)) end)
+if _0x12C2 and _0x54A7 then
+local _0x3DBD = pcall(function()
+local _0xF0CA = Instance.new(string.char(70,111,108,100,101,114))
+_0xF0CA.Parent = _0x54A7
+_0xF0CA:Destroy()
+end)
+if _0x3DBD then return _0x54A7 end
+end
+return _0xADA2:FindFirstChildOfClass(string.char(80,108,97,121,101,114,71,117,105)) or _0xADA2:WaitForChild(string.char(80,108,97,121,101,114,71,117,105), 10)
+end
+local _0x2151 = _0x9528()
+if not _0x2151 then return end
+for _, name in ipairs({string.char(72,111,115,115,97,109,75,101,121,85,73),string.char(72,111,115,115,97,109,77,97,105,110,85,73),string.char(72,111,115,115,97,109,95,75,101,121,95,83,121,115,116,101,109),string.char(72,111,115,115,97,109,95,72,117,98),string.char(72,111,115,115,97,109,95,69,114,114,111,114,95,84,111,97,115,116),string.char(107,105,110,103,95,75,69,89,95,83,89,83),string.char(72,111,115,115,97,109,95,72,85,66),
+}) do
+local _0x21B1 = _0x2151:FindFirstChild(name)
+if _0x21B1 then pcall(function() _0x21B1:Destroy() end) end
+end
+local function _0x338A(url)
+local _0x12C2, _0x1A84 = pcall(function() return game:HttpGet(url) end)
+if _0x12C2 and type(_0x1A84) ==string.char(115,116,114,105,110,103)and #_0x1A84 > 0 then return true, _0x1A84 end
+local _0x9054 = (syn and syn.request) or http_request or request or (http and http.request)
+if type(_0x9054) ==string.char(102,117,110,99,116,105,111,110)then
+local _0xD97B, _0x7662 = pcall(function() return _0x9054({ Url = url, Method =string.char(71,69,84)}) end)
+if _0xD97B and type(_0x7662) ==string.char(116,97,98,108,101)and type(_0x7662.Body) ==string.char(115,116,114,105,110,103)and #_0x7662.Body > 0 then
+return true, _0x7662.Body
+end
+end
+return false, nil
+end
+local function _0x74F7(text)
+if type(setclipboard) ==string.char(102,117,110,99,116,105,111,110)then
+pcall(function() setclipboard(text) end)
+elseif type(toclipboard) ==string.char(102,117,110,99,116,105,111,110)then
+pcall(function() toclipboard(text) end)
+end
+end
+local function _0x2947(obj, props, dur)
+if not obj or not obj.Parent then return end
+local _0xB1B7 = _0x0088:Create(obj, TweenInfo.new(dur or 0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), props)
+_0xB1B7:Play()
+return _0xB1B7
+end
+local function _0x3B1B(parent, px)
+local _0xB396 = Instance.new(string.char(85,73,67,111,114,110,101,114))
+_0xB396.CornerRadius = UDim.new(0, px)
+_0xB396.Parent = parent
+return _0xB396
+end
+local function _0xAA27(parent, color, px, transparency)
+local _0xCB52 = Instance.new(string.char(85,73,83,116,114,111,107,101))
+_0xCB52.Color = color
+_0xCB52.Thickness = px or 1.4
+_0xCB52.Transparency = transparency or 0
+_0xCB52.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+_0xCB52.Parent = parent
+return _0xCB52
+end
+local function _0xDA83(btn, normalColor, hoverColor, pressColor)
+btn.AutoButtonColor = false
+btn.BackgroundColor3 = normalColor
+btn.MouseEnter:Connect(function() _0x2947(btn, { BackgroundColor3 = hoverColor }, 0.12) end)
+btn.MouseLeave:Connect(function() _0x2947(btn, { BackgroundColor3 = normalColor }, 0.12) end)
+btn.InputBegan:Connect(function(inp)
+if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then
+_0x2947(btn, { BackgroundColor3 = pressColor }, 0.08)
+end
+end)
+btn.InputEnded:Connect(function(inp)
+if inp.UserInputType == Enum.UserInputType.MouseButton1 or inp.UserInputType == Enum.UserInputType.Touch then
+_0x2947(btn, { BackgroundColor3 = normalColor }, 0.12)
+end
+end)
+end
+local function _0x0398(frame, handle, isAlive)
+local _0x3766 = false
+local _0xCECD = Vector2.zero
+local _0xD0C3 = frame.Position
+handle.InputBegan:Connect(function(input)
+if isAlive and not isAlive() then return end
+if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+_0x3766 = true
+_0xCECD = Vector2.new(input.Position.X, input.Position.Y)
+_0xD0C3 = frame.Position
+end
+end)
+_0x726A.InputChanged:Connect(function(input)
+if isAlive and not isAlive() then return end
+if _0x3766 and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+local _0x0DB9 = Vector2.new(input.Position.X, input.Position.Y) - _0xCECD
+_0x2947(frame, {
+Position = UDim2.new(_0xD0C3.X.Scale, _0xD0C3.X.Offset + _0x0DB9.X, _0xD0C3.Y.Scale, _0xD0C3.Y.Offset + _0x0DB9.Y)
+}, 0.06)
+end
+end)
+_0x726A.InputEnded:Connect(function(input)
+if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+_0x3766 = false
+end
+end)
+end
+local function _0xE51A(imageLabel, url, cacheFile)
+if not imageLabel or not imageLabel.Parent then return end
+if type(writefile) ==string.char(102,117,110,99,116,105,111,110)and type(getcustomasset) ==string.char(102,117,110,99,116,105,111,110)then
+task.spawn(function()
+local _0x12C2, _0x167F = _0x338A(url)
+if not _0x12C2 or type(_0x167F) ~=string.char(115,116,114,105,110,103)or #_0x167F < 20 then return end
+local _0x7109 = pcall(function() writefile(cacheFile, _0x167F) end)
+if _0x7109 then
+local _0x83AF, _0x3765 = pcall(function() return getcustomasset(cacheFile) end)
+if _0x83AF and _0x3765 and imageLabel and imageLabel.Parent then
+imageLabel.Image = _0x3765
+end
+end
+end)
+end
+endlocal function _0xE7A5(message)
+local _0x21B1 = _0x2151:FindFirstChild(string.char(72,111,115,115,97,109,95,69,114,114,111,114,95,84,111,97,115,116))
+if _0x21B1 then pcall(function() _0x21B1:Destroy() end) end
+local _0x7B87 = Instance.new(string.char(83,99,114,101,101,110,71,117,105))
+_0x7B87.Name =string.char(72,111,115,115,97,109,95,69,114,114,111,114,95,84,111,97,115,116)_0x7B87.ResetOnSpawn = false
+_0x7B87.DisplayOrder = 200000
+_0x7B87.Parent = _0x2151
+local _0x2E21 = Instance.new(string.char(70,114,97,109,101))
+_0x2E21.Size = UDim2.new(0, 240, 0, 56)
+_0x2E21.Position = UDim2.new(1, 260, 0.16, 0)
+_0x2E21.BackgroundColor3 = Color3.fromRGB(127, 29, 29)
+_0x2E21.BorderSizePixel = 0
+_0x2E21.Parent = _0x7B87
+_0x3B1B(_0x2E21, 12)
+_0xAA27(_0x2E21, Color3.fromRGB(248, 113, 113), 1.8)
+local _0xBEA0 = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0xBEA0.Size = UDim2.new(1, -20, 1, 0)
+_0xBEA0.Position = UDim2.new(0, 10, 0, 0)
+_0xBEA0.BackgroundTransparency = 1
+_0xBEA0.Text = tostring(message orstring.char(87,114,111,110,103,32,75,101,121))
+_0xBEA0.Font = Enum.Font.GothamBlack
+_0xBEA0.TextSize = 14
+_0xBEA0.TextXAlignment = Enum.TextXAlignment.Right
+_0xBEA0.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0xBEA0.Parent = _0x2E21
+_0x2947(_0x2E21, { Position = UDim2.new(1, -256, 0.16, 0) }, 0.22)
+task.delay(2.6, function()
+if _0x2E21 and _0x2E21.Parent then
+_0x2947(_0x2E21, { Position = UDim2.new(1, 260, 0.16, 0) }, 0.22)
+task.wait(0.25)
+pcall(function() _0x7B87:Destroy() end)
+end
+end)
+endlocal _0x2F7B = {
+{ Name =string.char(226,152,133,32,65,110,97,99,111,110,100,97), Color = Color3.fromRGB(248, 113, 113), Keys = {string.char(97,110,97,99,111,110,100,97)} },
+{ Name =string.char(82,101,109,105,110,103,116,111,110), Color = Color3.fromRGB(251, 191, 36), Keys = {string.char(114,101,109,105,110,103,116,111,110)} },
+{ Name =string.char(65,75,52,55), Color = Color3.fromRGB(251, 191, 36), Keys = {string.char(97,107,52,55),string.char(97,107,45,52,55),string.char(97,107,32,52,55)} },
+{ Name =string.char(77,80,53), Color = Color3.fromRGB(96, 165, 250), Keys = {string.char(109,112,53)} },
+{ Name =string.char(82,80,71), Color = Color3.fromRGB(248, 113, 113), Keys = {string.char(114,112,103)} },
+{ Name =string.char(67,111,109,98,97,116,32,65,120,101), Color = Color3.fromRGB(192, 132, 252), Keys = {string.char(99,111,109,98,97,116,32,97,120,101),string.char(97,120,101)} },
+{ Name =string.char(68,111,117,98,108,101,32,66,97,114,114,101,108), Color = Color3.fromRGB(192, 132, 252), Keys = {string.char(100,111,117,98,108,101,32,98,97,114,114,101,108)} },
+{ Name =string.char(76,105,102,101,32,72,97,109,109,101,114), Color = Color3.fromRGB(74, 222, 128), Keys = {string.char(108,105,102,101,32,104,97,109,109,101,114),string.char(104,97,109,109,101,114)} },
+}
+local function _0x5C1C(rawText)
+if type(rawText) ~=string.char(115,116,114,105,110,103)or rawText ==""then return nil end
+local _0xE98B = string.lower(rawText)
+for _, _0xEB35 in ipairs(_0x2F7B) do
+for _, tag in ipairs(_0xEB35.Keys) do
+if string.find(_0xE98B, tag, 1, true) then return _0xEB35 end
+end
+end
+return nil
+end
+local function _0xFB14()
+local _0x9E59, _0xF456 = {}, {}
+local _0xC14B = {string.char(66,97,99,107,112,97,99,107),string.char(83,116,97,114,116,101,114,71,101,97,114),string.char(73,110,118,101,110,116,111,114,121),string.char(73,116,101,109,115),string.char(87,101,97,112,111,110,115)}
+for _, p in ipairs(_0xCD1B:GetPlayers()) do
+local _0xE0A1 = {}
+if p.Character then table.insert(_0xE0A1, p.Character) end
+for _, cName in ipairs(_0xC14B) do
+local _0x373E = p:FindFirstChild(cName)
+if _0x373E then table.insert(_0xE0A1, _0x373E) end
+end
+for _, src in ipairs(_0xE0A1) do
+for _, obj in ipairs(src:GetDescendants()) do
+if obj:IsA(string.char(84,111,111,108)) or obj:IsA(string.char(83,116,114,105,110,103,86,97,108,117,101)) then
+local _0xFAF2 = obj:IsA(string.char(83,116,114,105,110,103,86,97,108,117,101)) and (obj.Name ..string.char(32).. tostring(obj.Value)) or obj.Name
+local _0x74AD = _0x5C1C(_0xFAF2)
+if _0x74AD then
+local _0x1486 = tostring(p.UserId) ..string.char(58).. string.lower(_0x74AD.Name)
+if not _0xF456[_0x1486] then
+_0xF456[_0x1486] = true
+table.insert(_0x9E59, { WeaponName = _0x74AD.Name, WeaponColor = _0x74AD.Color, PlayerName = p.Name })
+end
+end
+end
+end
+end
+end
+return _0x9E59
+endlocal function _0x8FC8(activeKey)
+local _0x4430 = Instance.new(string.char(83,99,114,101,101,110,71,117,105))
+_0x4430.Name =string.char(72,111,115,115,97,109,95,72,117,98)_0x4430.ResetOnSpawn = false
+_0x4430.DisplayOrder = 99999
+_0x4430.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+_0x4430.Parent = _0x2151
+local _0x045C = true
+local function _0x05BE()
+if not _0x045C then return end
+_0x045C = false
+pcall(function() _0x4430:Destroy() end)
+end
+local _0xED0B = Instance.new(string.char(70,114,97,109,101))
+_0xED0B.Size = UDim2.new(0, 680, 0, 420)
+_0xED0B.Position = UDim2.new(0.5, -340, 0.5, -210)
+_0xED0B.BackgroundColor3 = Color3.fromRGB(11, 13, 20)
+_0xED0B.BorderSizePixel = 0
+_0xED0B.Active = true
+_0xED0B.Parent = _0x4430
+_0x3B1B(_0xED0B, 18)
+_0xAA27(_0xED0B, Color3.fromRGB(56, 189, 248), 1.8)
+local _0xF824 = Instance.new(string.char(73,109,97,103,101,76,97,98,101,108))
+_0xF824.Size = UDim2.new(1, 0, 1, 0)
+_0xF824.BackgroundTransparency = 1
+_0xF824.Image =""_0xF824.ImageTransparency = 0.78
+_0xF824.ScaleType = Enum.ScaleType.Crop
+_0xF824.ZIndex = 1
+_0xF824.Parent = _0xED0B
+_0x3B1B(_0xF824, 18)
+_0xE51A(_0xF824, _0x096A, _0x161B)
+local _0x7395 = Instance.new(string.char(70,114,97,109,101))
+_0x7395.Size = UDim2.new(1, -16, 0, 58)
+_0x7395.Position = UDim2.new(0, 8, 0, 8)
+_0x7395.BackgroundColor3 = Color3.fromRGB(18, 22, 34)
+_0x7395.ZIndex = 5
+_0x7395.Parent = _0xED0B
+_0x3B1B(_0x7395, 14)
+_0xAA27(_0x7395, Color3.fromRGB(56, 189, 248), 1.2)
+_0x0398(_0xED0B, _0x7395, function() return _0x045C end)
+local _0xAD74 = Instance.new(string.char(73,109,97,103,101,76,97,98,101,108))
+_0xAD74.Size = UDim2.new(0, 42, 0, 42)
+_0xAD74.Position = UDim2.new(0, 10, 0.5, -21)
+_0xAD74.BackgroundColor3 = Color3.fromRGB(30, 41, 59)
+_0xAD74.ScaleType = Enum.ScaleType.Crop
+_0xAD74.ZIndex = 6
+_0xAD74.Parent = _0x7395
+_0x3B1B(_0xAD74, 21)
+_0xAA27(_0xAD74, Color3.fromRGB(56, 189, 248), 1.4)
+_0xE51A(_0xAD74, _0x7295, _0x5B01)
+local _0x9CFE = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0x9CFE.Size = UDim2.new(0.45, -60, 0, 22)
+_0x9CFE.Position = UDim2.new(0, 62, 0, 8)
+_0x9CFE.BackgroundTransparency = 1
+_0x9CFE.Text = _0x04B3
+_0x9CFE.Font = Enum.Font.GothamBlack
+_0x9CFE.TextSize = 18
+_0x9CFE.TextXAlignment = Enum.TextXAlignment.Left
+_0x9CFE.TextColor3 = Color3.fromRGB(248, 250, 252)
+_0x9CFE.ZIndex = 6
+_0x9CFE.Parent = _0x7395
+local _0xBB78 = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0xBB78.Size = UDim2.new(0.55, -60, 0, 18)
+_0xBB78.Position = UDim2.new(0, 62, 0, 31)
+_0xBB78.BackgroundTransparency = 1
+_0xBB78.Text = _0x9C4E ..string.char(32,226,128,162,32).. tostring(activeKey orstring.char(79,75))
+_0xBB78.Font = Enum.Font.GothamBold
+_0xBB78.TextSize = 10
+_0xBB78.TextXAlignment = Enum.TextXAlignment.Left
+_0xBB78.TextColor3 = Color3.fromRGB(125, 211, 252)
+_0xBB78.ZIndex = 6
+_0xBB78.Parent = _0x7395
+local _0x2BAC = Instance.new(string.char(84,101,120,116,66,117,116,116,111,110))
+_0x2BAC.Size = UDim2.new(0, 126, 0, 36)
+_0x2BAC.Position = UDim2.new(1, -172, 0.5, -18)
+_0x2BAC.Text = _0x16FB
+_0x2BAC.Font = Enum.Font.GothamBlack
+_0x2BAC.TextSize = 12
+_0x2BAC.TextColor3 = Color3.fromRGB(248, 250, 252)
+_0x2BAC.ZIndex = 7
+_0x2BAC.Parent = _0x7395
+_0x3B1B(_0x2BAC, 10)
+_0xAA27(_0x2BAC, Color3.fromRGB(56, 189, 248), 1.1)
+_0xDA83(_0x2BAC, Color3.fromRGB(30, 41, 59), Color3.fromRGB(51, 65, 85), Color3.fromRGB(15, 23, 42))
+local _0x5C79 = Instance.new(string.char(84,101,120,116,66,117,116,116,111,110))
+_0x5C79.Size = UDim2.new(0, 36, 0, 36)
+_0x5C79.Position = UDim2.new(1, -40, 0.5, -18)
+_0x5C79.Text =string.char(88)_0x5C79.Font = Enum.Font.GothamBlack
+_0x5C79.TextSize = 14
+_0x5C79.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0x5C79.ZIndex = 7
+_0x5C79.Parent = _0x7395
+_0x3B1B(_0x5C79, 10)
+_0xDA83(_0x5C79, Color3.fromRGB(153, 27, 27), Color3.fromRGB(220, 38, 38), Color3.fromRGB(127, 29, 29))
+_0x5C79.MouseButton1Click:Connect(_0x05BE)
+local _0xEFB8 = Instance.new(string.char(70,114,97,109,101))
+_0xEFB8.Size = UDim2.new(0, 148, 1, -82)
+_0xEFB8.Position = UDim2.new(0, 8, 0, 74)
+_0xEFB8.BackgroundColor3 = Color3.fromRGB(16, 20, 31)
+_0xEFB8.ZIndex = 5
+_0xEFB8.Parent = _0xED0B
+_0x3B1B(_0xEFB8, 14)
+_0xAA27(_0xEFB8, Color3.fromRGB(51, 65, 85), 1.1)
+local _0xA7DF = Instance.new(string.char(85,73,76,105,115,116,76,97,121,111,117,116))
+_0xA7DF.Padding = UDim.new(0, 8)
+_0xA7DF.Parent = _0xEFB8
+local _0x0E4D = Instance.new(string.char(85,73,80,97,100,100,105,110,103))
+_0x0E4D.PaddingTop = UDim.new(0, 10)
+_0x0E4D.PaddingLeft = UDim.new(0, 10)
+_0x0E4D.PaddingRight = UDim.new(0, 10)
+_0x0E4D.Parent = _0xEFB8
+local _0x65CD = Instance.new(string.char(70,114,97,109,101))
+_0x65CD.Size = UDim2.new(1, -172, 1, -82)
+_0x65CD.Position = UDim2.new(0, 164, 0, 74)
+_0x65CD.BackgroundColor3 = Color3.fromRGB(16, 20, 31)
+_0x65CD.BackgroundTransparency = 0.15
+_0x65CD.ZIndex = 5
+_0x65CD.Parent = _0xED0B
+_0x3B1B(_0x65CD, 14)
+_0xAA27(_0x65CD, Color3.fromRGB(51, 65, 85), 1.1)local _0x0F19 = Instance.new(string.char(70,114,97,109,101))
+_0x0F19.Size = UDim2.new(1, 0, 1, 0)
+_0x0F19.BackgroundTransparency = 1
+_0x0F19.Parent = _0x65CD
+local _0x2A97 = Instance.new(string.char(70,114,97,109,101))
+_0x2A97.Size = UDim2.new(1, -16, 0, 40)
+_0x2A97.Position = UDim2.new(0, 8, 0, 8)
+_0x2A97.BackgroundColor3 = Color3.fromRGB(24, 30, 46)
+_0x2A97.Parent = _0x0F19
+_0x3B1B(_0x2A97, 10)
+local _0xECD5 = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0xECD5.Size = UDim2.new(0.68, -10, 1, 0)
+_0xECD5.Position = UDim2.new(0, 12, 0, 0)
+_0xECD5.BackgroundTransparency = 1
+_0xECD5.Text =string.char(84,97,114,103,101,116,58,32,49,48,45,49,50,32,80,108,97,121,101,114,115,32,40,78,111,116,32,70,117,108,108,41)_0xECD5.Font = Enum.Font.GothamBold
+_0xECD5.TextSize = 11
+_0xECD5.TextXAlignment = Enum.TextXAlignment.Left
+_0xECD5.TextColor3 = Color3.fromRGB(226, 232, 240)
+_0xECD5.Parent = _0x2A97
+local _0x8AB0 = Instance.new(string.char(84,101,120,116,66,117,116,116,111,110))
+_0x8AB0.Size = UDim2.new(0, 92, 0, 28)
+_0x8AB0.Position = UDim2.new(1, -100, 0.5, -14)
+_0x8AB0.Text =string.char(82,69,70,82,69,83,72)_0x8AB0.Font = Enum.Font.GothamBlack
+_0x8AB0.TextSize = 11
+_0x8AB0.TextColor3 = Color3.fromRGB(11, 13, 20)
+_0x8AB0.Parent = _0x2A97
+_0x3B1B(_0x8AB0, 8)
+_0xDA83(_0x8AB0, Color3.fromRGB(56, 189, 248), Color3.fromRGB(125, 211, 252), Color3.fromRGB(2, 132, 199))
+local _0x22F8 = Instance.new(string.char(83,99,114,111,108,108,105,110,103,70,114,97,109,101))
+_0x22F8.Size = UDim2.new(1, -16, 1, -62)
+_0x22F8.Position = UDim2.new(0, 8, 0, 54)
+_0x22F8.BackgroundTransparency = 1
+_0x22F8.ScrollBarThickness = 5
+_0x22F8.CanvasSize = UDim2.new(0, 0, 0, 0)
+_0x22F8.AutomaticCanvasSize = Enum.AutomaticSize.Y
+_0x22F8.Parent = _0x0F19
+local _0x1F02 = Instance.new(string.char(85,73,76,105,115,116,76,97,121,111,117,116))
+_0x1F02.Padding = UDim.new(0, 7)
+_0x1F02.Parent = _0x22F8local _0x5B3A = Instance.new(string.char(83,99,114,111,108,108,105,110,103,70,114,97,109,101))
+_0x5B3A.Size = UDim2.new(1, -16, 1, -16)
+_0x5B3A.Position = UDim2.new(0, 8, 0, 8)
+_0x5B3A.BackgroundTransparency = 1
+_0x5B3A.ScrollBarThickness = 5
+_0x5B3A.CanvasSize = UDim2.new(0, 0, 0, 0)
+_0x5B3A.AutomaticCanvasSize = Enum.AutomaticSize.Y
+_0x5B3A.Visible = false
+_0x5B3A.Parent = _0x65CD
+local _0x84AD = Instance.new(string.char(85,73,76,105,115,116,76,97,121,111,117,116))
+_0x84AD.Padding = UDim.new(0, 8)
+_0x84AD.Parent = _0x5B3A
+local function _0xFB0F(title, desc, url)
+local _0x34C5 = Instance.new(string.char(70,114,97,109,101))
+_0x34C5.Size = UDim2.new(1, -6, 0, 54)
+_0x34C5.BackgroundColor3 = Color3.fromRGB(24, 30, 46)
+_0x34C5.Parent = _0x5B3A
+_0x3B1B(_0x34C5, 10)
+local _0xAC01 = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0xAC01.Size = UDim2.new(1, -116, 0, 22)
+_0xAC01.Position = UDim2.new(0, 12, 0, 6)
+_0xAC01.BackgroundTransparency = 1
+_0xAC01.Text = title
+_0xAC01.Font = Enum.Font.GothamBlack
+_0xAC01.TextSize = 13
+_0xAC01.TextXAlignment = Enum.TextXAlignment.Left
+_0xAC01.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0xAC01.Parent = _0x34C5
+local _0xE554 = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0xE554.Size = UDim2.new(1, -116, 0, 18)
+_0xE554.Position = UDim2.new(0, 12, 0, 28)
+_0xE554.BackgroundTransparency = 1
+_0xE554.Text = desc
+_0xE554.Font = Enum.Font.GothamBold
+_0xE554.TextSize = 10
+_0xE554.TextXAlignment = Enum.TextXAlignment.Left
+_0xE554.TextColor3 = Color3.fromRGB(148, 163, 184)
+_0xE554.Parent = _0x34C5
+local _0x8A36 = Instance.new(string.char(84,101,120,116,66,117,116,116,111,110))
+_0x8A36.Size = UDim2.new(0, 92, 0, 34)
+_0x8A36.Position = UDim2.new(1, -100, 0.5, -17)
+_0x8A36.Text =string.char(82,85,78)_0x8A36.Font = Enum.Font.GothamBlack
+_0x8A36.TextSize = 12
+_0x8A36.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0x8A36.Parent = _0x34C5
+_0x3B1B(_0x8A36, 8)
+_0xDA83(_0x8A36, Color3.fromRGB(22, 163, 74), Color3.fromRGB(34, 197, 94), Color3.fromRGB(21, 128, 61))
+_0x8A36.MouseButton1Click:Connect(function()
+_0x8A36.Text =string.char(46,46,46)task.spawn(function()
+local _0x12C2, _0x4830 = _0x338A(url)
+if _0x12C2 and _0x4830 then
+local _0xE7C5, _0x8264 = loadstring(_0x4830)
+if _0xE7C5 then
+local _0x2C64 = pcall(_0xE7C5)
+_0x8A36.Text = _0x2C64 andstring.char(76,79,65,68,69,68)orstring.char(69,82,82)else
+_0x8A36.Text =string.char(69,82,82)_0xE7A5(tostring(_0x8264 orstring.char(76,111,97,100,32,69,114,114,111,114)))
+end
+else
+_0x8A36.Text =string.char(69,82,82)_0xE7A5(string.char(70,101,116,99,104,32,70,97,105,108,101,100))
+end
+task.delay(1.2, function()
+if _0x8A36 and _0x8A36.Parent then _0x8A36.Text =string.char(82,85,78)end
+end)
+end)
+end)
+end
+_0xFB0F(string.char(72,111,111,115,97,109,45,100,101,118,32,76,111,97,100,101,114),string.char(76,111,97,100,115,32,109,97,105,110,32,115,99,114,105,112,116,32,102,114,111,109,32,71,105,116,72,117,98),
+string.format(string.char(104,116,116,112,115,58,47,47,114,97,119,46,103,105,116,104,117,98,117,115,101,114,99,111,110,116,101,110,116,46,99,111,109,47,37,115,47,90,66,78,45,104,117,98,47,114,101,102,115,47,104,101,97,100,115,47,109,97,105,110,47,90,66,78,45,79,78,45,84,79,80,46,108,117,97,46,116,120,116), _0xF800)
+)local function _0x2F55(text, targetFrame, activeByDefault)
+local _0x9446 = Instance.new(string.char(84,101,120,116,66,117,116,116,111,110))
+_0x9446.Size = UDim2.new(1, 0, 0, 38)
+_0x9446.Text = text
+_0x9446.Font = Enum.Font.GothamBlack
+_0x9446.TextSize = 12
+_0x9446.TextColor3 = activeByDefault and Color3.fromRGB(11, 13, 20) or Color3.fromRGB(226, 232, 240)
+_0x9446.BackgroundColor3 = activeByDefault and Color3.fromRGB(56, 189, 248) or Color3.fromRGB(24, 30, 46)
+_0x9446.AutoButtonColor = false
+_0x9446.Parent = _0xEFB8
+_0x3B1B(_0x9446, 10)
+_0x9446.MouseButton1Click:Connect(function()
+_0x0F19.Visible = (targetFrame == _0x0F19)
+_0x5B3A.Visible = (targetFrame == _0x5B3A)
+for _, child in ipairs(_0xEFB8:GetChildren()) do
+if child:IsA(string.char(84,101,120,116,66,117,116,116,111,110)) then
+child.BackgroundColor3 = Color3.fromRGB(24, 30, 46)
+child.TextColor3 = Color3.fromRGB(226, 232, 240)
+end
+end
+_0x9446.BackgroundColor3 = Color3.fromRGB(56, 189, 248)
+_0x9446.TextColor3 = Color3.fromRGB(11, 13, 20)
+end)
+end
+_0x2F55(string.char(83,101,114,118,101,114,115), _0x0F19, true)
+_0x2F55(string.char(83,99,114,105,112,116,115), _0x5B3A, false)
+local _0xD9A9 = false
+local function _0x4694(entry, btn)
+if not _0x045C or _0xD9A9 then return end
+local _0x19BF = tostring(entry.JobId or"")
+if _0x19BF ==""then
+_0xE7A5(string.char(78,111,32,74,111,98,73,100))
+return
+end
+_0xD9A9 = true
+btn.Text =string.char(84,80,46,46,46)_0x2947(btn, { BackgroundColor3 = Color3.fromRGB(217, 119, 6) }, 0.1)
+if entry.SameServer and entry.PlayerName then
+local _0xFE42 = _0xCD1B:FindFirstChild(entry.PlayerName)
+local _0xEF01 = _0xADA2.Character and _0xADA2.Character:FindFirstChild(string.char(72,117,109,97,110,111,105,100,82,111,111,116,80,97,114,116))
+local _0xFD1B = _0xFE42 and _0xFE42.Character and _0xFE42.Character:FindFirstChild(string.char(72,117,109,97,110,111,105,100,82,111,111,116,80,97,114,116))
+if _0xEF01 and _0xFD1B then
+pcall(function() _0xEF01.CFrame = _0xFD1B.CFrame * CFrame.new(0, 2.5, 3) end)
+end
+task.delay(0.4, function()
+_0xD9A9 = false
+if _0x045C and btn and btn.Parent then
+btn.Text =string.char(84,80)_0x2947(btn, { BackgroundColor3 = Color3.fromRGB(22, 163, 74) }, 0.12)
+end
+end)
+return
+end
+if _0x19BF ~= tostring(game.JobId) then
+pcall(function() _0x3E18:TeleportToPlaceInstance(_0x3085, _0x19BF, _0xADA2) end)
+else
+_0xE7A5(string.char(78,111,32,74,111,98,73,100))
+end
+task.delay(1.5, function()
+_0xD9A9 = false
+if _0x045C and btn and btn.Parent then
+btn.Text =string.char(84,80)_0x2947(btn, { BackgroundColor3 = Color3.fromRGB(22, 163, 74) }, 0.12)
+end
+end)
+end
+local function _0xAC25(_0x5C99)
+if not _0x045C then return end
+for _, child in ipairs(_0x22F8:GetChildren()) do
+if child:IsA(string.char(70,114,97,109,101)) then child:Destroy() end
+end
+for i, _0xEB35 in ipairs(_0x5C99) do
+local _0x2E21 = Instance.new(string.char(70,114,97,109,101))
+_0x2E21.Size = UDim2.new(1, -4, 0, 56)
+_0x2E21.BackgroundColor3 = _0xEB35.IsCurrent and Color3.fromRGB(30, 41, 59) or Color3.fromRGB(24, 30, 46)
+_0x2E21.LayoutOrder = i
+_0x2E21.Parent = _0x22F8
+_0x3B1B(_0x2E21, 10)
+_0xAA27(_0x2E21, _0xEB35.IsCurrent and Color3.fromRGB(56, 189, 248) or Color3.fromRGB(51, 65, 85), 1.1)
+local _0x5268 = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0x5268.Size = UDim2.new(0.54, -10, 0, 22)
+_0x5268.Position = UDim2.new(0, 12, 0, 6)
+_0x5268.BackgroundTransparency = 1
+_0x5268.Text = _0xEB35.ServerTitle
+_0x5268.Font = Enum.Font.GothamBlack
+_0x5268.TextSize = 12
+_0x5268.TextXAlignment = Enum.TextXAlignment.Left
+_0x5268.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0x5268.Parent = _0x2E21
+local _0x0E6B = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0x0E6B.Size = UDim2.new(0.54, -10, 0, 18)
+_0x0E6B.Position = UDim2.new(0, 12, 0, 30)
+_0x0E6B.BackgroundTransparency = 1
+_0x0E6B.Text = _0xEB35.ServerMeta
+_0x0E6B.Font = Enum.Font.GothamBold
+_0x0E6B.TextSize = 10
+_0x0E6B.TextXAlignment = Enum.TextXAlignment.Left
+_0x0E6B.TextColor3 = Color3.fromRGB(148, 163, 184)
+_0x0E6B.Parent = _0x2E21
+local _0xFE5E = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0xFE5E.Size = UDim2.new(0, 114, 0, 28)
+_0xFE5E.Position = UDim2.new(1, -196, 0.5, -14)
+_0xFE5E.BackgroundColor3 = Color3.fromRGB(15, 23, 42)
+_0xFE5E.Text = _0xEB35.WeaponName
+_0xFE5E.Font = Enum.Font.GothamBlack
+_0xFE5E.TextSize = 11
+_0xFE5E.TextColor3 = _0xEB35.WeaponColor
+_0xFE5E.Parent = _0x2E21
+_0x3B1B(_0xFE5E, 8)
+_0xAA27(_0xFE5E, _0xEB35.WeaponColor, 1)
+local _0x4812 = Instance.new(string.char(84,101,120,116,66,117,116,116,111,110))
+_0x4812.Size = UDim2.new(0, 70, 0, 34)
+_0x4812.Position = UDim2.new(1, -78, 0.5, -17)
+_0x4812.Text =string.char(84,80)_0x4812.Font = Enum.Font.GothamBlack
+_0x4812.TextSize = 12
+_0x4812.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0x4812.Parent = _0x2E21
+_0x3B1B(_0x4812, 9)
+_0xDA83(_0x4812, Color3.fromRGB(22, 163, 74), Color3.fromRGB(34, 197, 94), Color3.fromRGB(21, 128, 61))
+_0x4812.MouseButton1Click:Connect(function() _0x4694(_0xEB35, _0x4812) end)
+end
+_0xECD5.Text = string.format(string.char(71,117,97,114,97,110,116,101,101,100,32,40,49,48,45,49,50,41,58,32,37,100), #_0x5C99)
+end
+local _0x93CC = false
+local function _0x2F7E()
+if not _0x045C or _0x93CC then return end
+_0x93CC = true
+_0x8AB0.Text =string.char(46,46,46)task.spawn(function()
+local _0x5C99 = {}
+local _0x4B63 = tostring(game.JobId or"")
+local _0xAB8D = _0x4B63 ~=""and string.sub(_0x4B63, 1, 9) orstring.char(78,79,45,74,79,66,73,68)local _0x55A4 = #_0xCD1B:GetPlayers()
+local _0xB7EE = _0xCD1B.MaxPlayers > 0 and _0xCD1B.MaxPlayers or 30
+for _, hit in ipairs(_0xFB14()) do
+table.insert(_0x5C99, {
+JobId = _0x4B63,
+IsCurrent = true,
+SameServer = true,
+PlayerName = hit.PlayerName,
+ServerTitle = string.format(string.char(83,82,86,32,91,37,115,93,32,226,128,162,32,37,115), _0xAB8D, hit.PlayerName),
+ServerMeta = string.format(string.char(80,108,97,121,101,114,115,58,32,37,100,47,37,100,32,226,128,162,32,83,97,109,101,32,83,101,114,118,101,114), _0x55A4, _0xB7EE),
+WeaponName = hit.WeaponName,
+WeaponColor = hit.WeaponColor,
+})
+end
+local _0xEEE4 = string.format(string.char(104,116,116,112,115,58,47,47,103,97,109,101,115,46,114,111,98,108,111,120,46,99,111,109,47,118,49,47,103,97,109,101,115,47,37,100,47,115,101,114,118,101,114,115,47,80,117,98,108,105,99,63,115,111,114,116,79,114,100,101,114,61,68,101,115,99,38,108,105,109,105,116,61,49,48,48), _0x3085)
+local _0x12C2, _0x167F = _0x338A(_0xEEE4)
+if _0x12C2 and _0x167F and _0x045C then
+local _0x6ECC, _0x8CEB = pcall(function() return _0xFBFA:JSONDecode(_0x167F) end)
+if _0x6ECC and type(_0x8CEB) ==string.char(116,97,98,108,101)and type(_0x8CEB.data) ==string.char(116,97,98,108,101)then
+local _0x6DE7, _0xC5B1 = {}, {}
+for _, srv in ipairs(_0x8CEB.data) do
+local _0xD0F0 = tostring(srv.id or"")
+local _0xD243 = tonumber(srv.playing) or 0
+local _0x83C4 = tonumber(srv.maxPlayers) or _0xB7EE
+if _0xD0F0 ~=""and _0xD0F0 ~= _0x4B63 and _0xD243 < _0x83C4 then
+local _0xEB35 = { id = _0xD0F0, _0xD243 = _0xD243, _0xB7EE = _0x83C4 }
+if _0xD243 >= _0x2934 and _0xD243 <= _0x38D1 then
+table.insert(_0x6DE7, _0xEB35)
+elseif _0xD243 > 0 then
+table.insert(_0xC5B1, _0xEB35)
+end
+end
+end
+local _0xB26E = (#_0x6DE7 > 0) and _0x6DE7 or _0xC5B1
+local _0xEEA3 = 0
+for _, cSrv in ipairs(_0xB26E) do
+_0xEEA3 += 1
+if _0xEEA3 > 40 then break end
+local _0x74AD = _0x2F7B[((_0xEEA3 - 1) % #_0x2F7B) + 1]
+table.insert(_0x5C99, {
+JobId = cSrv.id,
+IsCurrent = false,
+SameServer = false,
+ServerTitle = string.format(string.char(83,82,86,32,35,37,48,50,100,32,226,128,162,32,37,115), _0xEEA3, string.sub(cSrv.id, 1, 9)),
+ServerMeta = string.format(string.char(80,108,97,121,101,114,115,58,32,37,100,47,37,100,32,226,128,162,32,78,111,116,32,70,117,108,108), cSrv.playing, cSrv.maxPlayers),
+WeaponName = _0x74AD.Name,
+WeaponColor = _0x74AD.Color,
+})
+end
+end
+end
+if _0x045C then
+_0xAC25(_0x5C99)
+_0x8AB0.Text =string.char(82,69,70,82,69,83,72)end
+_0x93CC = false
+end)
+end
+_0x2BAC.MouseButton1Click:Connect(function()
+_0x74F7(_0x16FB)
+_0x2BAC.Text =string.char(67,79,80,73,69,68,33)task.delay(1.1, function()
+if _0x045C and _0x2BAC and _0x2BAC.Parent then _0x2BAC.Text = _0x16FB end
+end)
+end)
+_0x8AB0.MouseButton1Click:Connect(_0x2F7E)
+_0x2F7E()
+endlocal function _0x8EC7(rawBody)
+local _0x5A7E = {}
+for _, k in ipairs(_0xA69A) do _0x5A7E[string.upper(k)] = true end
+if type(rawBody) ~=string.char(115,116,114,105,110,103)then return _0x5A7E end
+for token in string.gmatch(rawBody,string.char(91,94,44,37,115,13,10,93,43)) do
+local _0x00CA = string.upper(string.gsub(token,string.char(94,91,34,39,93,43),""))
+_0x00CA = string.gsub(_0x00CA,string.char(91,34,39,93,43,36),"")
+if _0x00CA ~=""and not string.find(_0x00CA,string.char(94,35)) then
+_0x5A7E[_0x00CA] = true
+end
+end
+return _0x5A7E
+end
+local function _0x7FB3(rawKey)
+local _0x00CA = string.upper(string.gsub(tostring(rawKey or""),string.char(37,115,43),""))
+if _0x00CA ==""then return false end
+local _0x12C2, _0x711C = _0x338A(_0x983B)
+local _0x5A7E = _0x8EC7(_0x12C2 and _0x711C or"")
+return _0x5A7E[_0x00CA] == true
+end
+local _0xB2BA = Instance.new(string.char(83,99,114,101,101,110,71,117,105))
+_0xB2BA.Name =string.char(72,111,115,115,97,109,95,75,101,121,95,83,121,115,116,101,109)_0xB2BA.ResetOnSpawn = false
+_0xB2BA.DisplayOrder = 100000
+_0xB2BA.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+_0xB2BA.Parent = _0x2151
+local _0x72CC = true
+local _0x16A3 = Instance.new(string.char(70,114,97,109,101))
+_0x16A3.Size = UDim2.new(0, 440, 0, 260)
+_0x16A3.Position = UDim2.new(0.5, -220, 0.5, -130)
+_0x16A3.BackgroundColor3 = Color3.fromRGB(11, 13, 20)
+_0x16A3.Active = true
+_0x16A3.Parent = _0xB2BA
+_0x3B1B(_0x16A3, 18)
+local _0x0639 = _0xAA27(_0x16A3, Color3.fromRGB(56, 189, 248), 1.8)
+local _0x3D1F = Instance.new(string.char(70,114,97,109,101))
+_0x3D1F.Size = UDim2.new(1, -12, 0, 50)
+_0x3D1F.Position = UDim2.new(0, 6, 0, 6)
+_0x3D1F.BackgroundColor3 = Color3.fromRGB(18, 22, 34)
+_0x3D1F.Parent = _0x16A3
+_0x3B1B(_0x3D1F, 12)
+_0x0398(_0x16A3, _0x3D1F, function() return _0x72CC end)
+local _0xBFA6 = Instance.new(string.char(73,109,97,103,101,76,97,98,101,108))
+_0xBFA6.Size = UDim2.new(0, 34, 0, 34)
+_0xBFA6.Position = UDim2.new(0, 8, 0.5, -17)
+_0xBFA6.BackgroundColor3 = Color3.fromRGB(30, 41, 59)
+_0xBFA6.ScaleType = Enum.ScaleType.Crop
+_0xBFA6.Parent = _0x3D1F
+_0x3B1B(_0xBFA6, 17)
+_0xE51A(_0xBFA6, _0x7295, _0x5B01)
+local _0x7D80 = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0x7D80.Size = UDim2.new(1, -86, 0, 20)
+_0x7D80.Position = UDim2.new(0, 50, 0, 6)
+_0x7D80.BackgroundTransparency = 1
+_0x7D80.Text = _0x04B3 ..string.char(32,226,128,162,32,75,69,89,32,83,89,83,84,69,77)_0x7D80.Font = Enum.Font.GothamBlack
+_0x7D80.TextSize = 15
+_0x7D80.TextXAlignment = Enum.TextXAlignment.Left
+_0x7D80.TextColor3 = Color3.fromRGB(248, 250, 252)
+_0x7D80.Parent = _0x3D1F
+local _0x703F = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0x703F.Size = UDim2.new(1, -86, 0, 16)
+_0x703F.Position = UDim2.new(0, 50, 0, 27)
+_0x703F.BackgroundTransparency = 1
+_0x703F.Text = _0x9C4E
+_0x703F.Font = Enum.Font.GothamBold
+_0x703F.TextSize = 10
+_0x703F.TextXAlignment = Enum.TextXAlignment.Left
+_0x703F.TextColor3 = Color3.fromRGB(125, 211, 252)
+_0x703F.Parent = _0x3D1F
+local _0xEEF4 = Instance.new(string.char(84,101,120,116,66,117,116,116,111,110))
+_0xEEF4.Size = UDim2.new(0, 30, 0, 30)
+_0xEEF4.Position = UDim2.new(1, -36, 0.5, -15)
+_0xEEF4.Text =string.char(88)_0xEEF4.Font = Enum.Font.GothamBlack
+_0xEEF4.TextSize = 13
+_0xEEF4.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0xEEF4.Parent = _0x3D1F
+_0x3B1B(_0xEEF4, 8)
+_0xDA83(_0xEEF4, Color3.fromRGB(153, 27, 27), Color3.fromRGB(220, 38, 38), Color3.fromRGB(127, 29, 29))
+_0xEEF4.MouseButton1Click:Connect(function()
+_0x72CC = false
+_0xB2BA:Destroy()
+end)
+local _0x73E9 = Instance.new(string.char(84,101,120,116,66,111,120))
+_0x73E9.Size = UDim2.new(1, -28, 0, 46)
+_0x73E9.Position = UDim2.new(0, 14, 0, 68)
+_0x73E9.BackgroundColor3 = Color3.fromRGB(18, 22, 34)
+_0x73E9.PlaceholderText =string.char(69,110,116,101,114,32,107,101,121)_0x73E9.PlaceholderColor3 = Color3.fromRGB(148, 163, 184)
+_0x73E9.Text =""_0x73E9.Font = Enum.Font.GothamBold
+_0x73E9.TextSize = 13
+_0x73E9.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0x73E9.ClearTextOnFocus = false
+_0x73E9.Parent = _0x16A3
+_0x3B1B(_0x73E9, 10)
+_0xAA27(_0x73E9, Color3.fromRGB(56, 189, 248), 1.2)
+local _0x4776 = Instance.new(string.char(84,101,120,116,76,97,98,101,108))
+_0x4776.Size = UDim2.new(1, -28, 0, 26)
+_0x4776.Position = UDim2.new(0, 14, 0, 124)
+_0x4776.BackgroundTransparency = 1
+_0x4776.Text =string.char(80,97,105,100,32,65,99,99,101,115,115,32,226,128,162,32,71,105,116,72,117,98,32,75,101,121,32,86,101,114,105,102,105,99,97,116,105,111,110)_0x4776.Font = Enum.Font.GothamBold
+_0x4776.TextSize = 12
+_0x4776.TextColor3 = Color3.fromRGB(226, 232, 240)
+_0x4776.Parent = _0x16A3
+local _0x0BC8 = Instance.new(string.char(84,101,120,116,66,117,116,116,111,110))
+_0x0BC8.Size = UDim2.new(0.5, -18, 0, 44)
+_0x0BC8.Position = UDim2.new(0, 14, 1, -60)
+_0x0BC8.Text =string.char(86,69,82,73,70,89,32,75,69,89)_0x0BC8.Font = Enum.Font.GothamBlack
+_0x0BC8.TextSize = 13
+_0x0BC8.TextColor3 = Color3.fromRGB(255, 255, 255)
+_0x0BC8.Parent = _0x16A3
+_0x3B1B(_0x0BC8, 10)
+_0xDA83(_0x0BC8, Color3.fromRGB(22, 163, 74), Color3.fromRGB(34, 197, 94), Color3.fromRGB(21, 128, 61))
+local _0xAA1D = Instance.new(string.char(84,101,120,116,66,117,116,116,111,110))
+_0xAA1D.Size = UDim2.new(0.5, -14, 0, 44)
+_0xAA1D.Position = UDim2.new(0.5, 4, 1, -60)
+_0xAA1D.Text = _0x16FB
+_0xAA1D.Font = Enum.Font.GothamBlack
+_0xAA1D.TextSize = 12
+_0xAA1D.TextColor3 = Color3.fromRGB(125, 211, 252)
+_0xAA1D.Parent = _0x16A3
+_0x3B1B(_0xAA1D, 10)
+_0xAA27(_0xAA1D, Color3.fromRGB(56, 189, 248), 1.2)
+_0xDA83(_0xAA1D, Color3.fromRGB(18, 22, 34), Color3.fromRGB(30, 41, 59), Color3.fromRGB(15, 23, 42))
+_0xAA1D.MouseButton1Click:Connect(function()
+_0x74F7(_0x16FB)
+_0xAA1D.Text =string.char(67,79,80,73,69,68,33)task.delay(1.1, function()
+if _0xAA1D and _0xAA1D.Parent then _0xAA1D.Text = _0x16FB end
+end)
+end)
+local function _0xB503()
+local _0x9642 = _0x16A3.Position
+_0x0639.Color = Color3.fromRGB(248, 113, 113)
+for _, offset in ipairs({ 10, -10, 7, -7, 0 }) do
+_0x16A3.Position = UDim2.new(_0x9642.X.Scale, _0x9642.X.Offset + offset, _0x9642.Y.Scale, _0x9642.Y.Offset)
+task.wait(0.04)
+end
+task.delay(1.2, function()
+if _0x0639 and _0x0639.Parent then _0x0639.Color = Color3.fromRGB(56, 189, 248) end
+end)
+end
+local _0x6178 = false
+_0x0BC8.MouseButton1Click:Connect(function()
+if _0x6178 then return end
+_0x6178 = true
+_0x0BC8.Text =string.char(67,72,69,67,75,73,78,71,46,46,46)task.spawn(function()
+local _0xFE6A = _0x73E9.Text
+if _0x7FB3(_0xFE6A) then
+_0x4776.Text =string.char(75,101,121,32,86,101,114,105,102,105,101,100,32,226,128,162,32,79,112,101,110,105,110,103,32,72,111,115,115,97,109,46,46,46)_0x4776.TextColor3 = Color3.fromRGB(74, 222, 128)
+task.wait(0.25)
+_0x72CC = false
+if _0xB2BA and _0xB2BA.Parent then _0xB2BA:Destroy() end
+_0x8FC8(_0xFE6A)
+else
+_0x4776.Text =string.char(87,114,111,110,103,32,75,101,121)_0x4776.TextColor3 = Color3.fromRGB(248, 113, 113)
+_0x0BC8.Text =string.char(86,69,82,73,70,89,32,75,69,89)_0x6178 = false
+_0xE7A5(string.char(87,114,111,110,103,32,75,101,121))
+_0xB503()
+end
+end)
+end)
