@@ -1,200 +1,119 @@
-const express = require("express");
+const http = require("http");
 const fs = require("fs");
 const path = require("path");
 
-const app = express();
-app.use(express.json());
-
 const PORT = process.env.PORT || 3000;
-const STATE_FILE = "/tmp/used_keys_state.json";
+const KEYS_URL =
+  process.env.KEYS_URL ||
+  "https://raw.githubusercontent.com/shahsvabava-debug/hossam-Hm511/refs/heads/main/hoosam-king";
+const BIND_FILE = path.join(__dirname, "bound_keys.json");
 
-// إيقاف مفتاح الـ 10,000 شخص تحديداً فقط
-const BLOCKED_10K_KEYS = new Set([
-  "ZBNHUB-ALL-1D-VIP2026",
-]);
-
-const DURATIONS = {
-  PERM: null,
-  "30D": 30 * 86400,
-  "7D": 7 * 86400,
-  "3D": 3 * 86400,
-  "2D": 2 * 86400,
-  "1D": 1 * 86400,
-};
-
-function findKeyFiles(dir, depth = 0, found = []) {
-  if (depth > 2 || !fs.existsSync(dir)) return found;
-  const entries = fs.readdirSync(dir, { withFileTypes: true });
-  for (const entry of entries) {
-    if (entry.name === "node_modules" || entry.name.startsWith(".git")) continue;
-    const fullPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      findKeyFiles(fullPath, depth + 1, found);
-    } else if (
-      entry.name === "keys" ||
-      entry.name === "keys.txt" ||
-      entry.name.toLowerCase().includes("key")
-    ) {
-      found.push(fullPath);
-    }
-  }
-  return found;
-}
-
-function detectPlanFromKeyName(keyName) {
-  const up = keyName.toUpperCase();
-  if (up.includes("-30D-") || up.endsWith("-30D")) return "30D";
-  if (up.includes("-7D-") || up.endsWith("-7D")) return "7D";
-  if (up.includes("-3D-") || up.endsWith("-3D")) return "3D";
-  if (up.includes("-2D-") || up.endsWith("-2D")) return "2D";
-  if (up.includes("-1D-") || up.endsWith("-1D")) return "1D";
-  return "PERM";
-}
-
-function loadKeysMap() {
-  const map = {};
-  const files = findKeyFiles(__dirname);
-
-  for (const filePath of files) {
-    let raw = "";
-    try {
-      raw = fs.readFileSync(filePath, "utf8");
-    } catch {
-      continue;
-    }
-
-    const lines = raw.split(/\r?\n/);
-    for (const line of lines) {
-      const clean = line.trim();
-      if (!clean || clean.startsWith("#") || clean.startsWith("//")) continue;
-
-      const parts = clean.split(":");
-      const firstPart = String(parts[0] || "").trim();
-      const explicitPlan = parts[1] ? String(parts[1]).trim().toUpperCase() : null;
-      const modePart = parts[2] ? String(parts[2]).trim().toUpperCase() : "";
-
-      const tokenMatch = firstPart.match(/[A-Za-z0-9_-]{6,}/);
-      const keyToken = tokenMatch ? tokenMatch[0] : firstPart;
-
-      if (keyToken && keyToken.length >= 6) {
-        // تجاهل مفتاح الـ 10,000 شخص أو أي سطر بصيغة ALL/PUBLIC
-        if (BLOCKED_10K_KEYS.has(keyToken)) continue;
-        if (modePart === "ALL" || modePart === "PUBLIC") continue;
-
-        const plan =
-          explicitPlan && DURATIONS.hasOwnProperty(explicitPlan)
-            ? explicitPlan
-            : detectPlanFromKeyName(keyToken);
-
-        map[keyToken] = {
-          plan,
-          shared: false,
-          maxUsers: 1,
-        };
-      }
-    }
-  }
-
-  return map;
-}
-
-function loadState() {
-  if (!fs.existsSync(STATE_FILE)) return {};
+function loadBindings() {
   try {
-    return JSON.parse(fs.readFileSync(STATE_FILE, "utf8"));
-  } catch {
-    return {};
-  }
+    if (fs.existsSync(BIND_FILE)) {
+      return JSON.parse(fs.readFileSync(BIND_FILE, "utf8"));
+    }
+  } catch {}
+  return {};
 }
 
-function saveState(state) {
-  fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
+function saveBindings(data) {
+  fs.writeFileSync(BIND_FILE, JSON.stringify(data, null, 2));
 }
 
-app.get("/", (req, res) => {
-  const keysMap = loadKeysMap();
-  res.json({
-    ok: true,
-    service: "ZBN-HUB License API",
-    loadedKeysCount: Object.keys(keysMap).length,
-  });
-});
+function sendJson(res, status, obj) {
+  res.writeHead(status, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(obj));
+}
 
-app.get("/verify", (req, res) => {
-  const key = String(req.query.key || "").trim();
-  const userId = String(req.query.userId || "").trim();
+const server = http.createServer(async (req, res) => {
+  const reqUrl = new URL(req.url, `http://${req.headers.host}`);
 
-  if (!key || !userId) {
-    return res.json({ valid: false, reason: "Missing key or userId" });
+  if (req.method === "GET" && reqUrl.pathname === "/") {
+    return sendJson(res, 200, { ok: true, service: "Hossam Render Key API" });
   }
 
-  if (BLOCKED_10K_KEYS.has(key)) {
-    return res.json({ valid: false, reason: "Public 10K Key Disabled" });
+  if (req.method === "GET" && reqUrl.pathname === "/keys") {
+    try {
+      const r = await fetch(KEYS_URL, { cache: "no-store" });
+      const text = r.ok ? await r.text() : "";
+      res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+      return res.end(text);
+    } catch {
+      return sendJson(res, 500, { ok: false, reason: "Fetch Failed" });
+    }
   }
 
-  const keysMap = loadKeysMap();
-  const keyCfg = keysMap[key];
-
-  if (!keyCfg) {
-    return res.json({ valid: false, reason: "Invalid Key" });
+  if (req.method === "GET" && reqUrl.pathname === "/servers") {
+    const placeId = reqUrl.searchParams.get("placeId") || "";
+    if (!placeId) return sendJson(res, 200, { data: [] });
+    try {
+      const r = await fetch(
+        `https://games.roblox.com/v1/games/${placeId}/servers/Public?sortOrder=Desc&limit=100`
+      );
+      const json = r.ok ? await r.json() : { data: [] };
+      return sendJson(res, 200, { data: Array.isArray(json.data) ? json.data : [] });
+    } catch {
+      return sendJson(res, 200, { data: [] });
+    }
   }
 
-  const state = loadState();
-  let record = state[key];
-  const now = Math.floor(Date.now() / 1000);
+  if (req.method === "POST" && reqUrl.pathname === "/verify") {
+    let raw = "";
+    req.on("data", (chunk) => (raw += chunk));
+    req.on("end", async () => {
+      let body;
+      try {
+        body = JSON.parse(raw || "{}");
+      } catch {
+        return sendJson(res, 400, { valid: false, reason: "Wrong Key" });
+      }
 
-  if (!record) {
-    record = {
-      activatedAt: now,
-      usedBy: userId,
-      users: [userId],
-    };
-    state[key] = record;
-    saveState(state);
-  } else {
-    if (!record.activatedAt) {
-      record.activatedAt = now;
-    }
-    if (record.usedBy && String(record.usedBy) !== userId) {
-      return res.json({ valid: false, reason: "Key already used by another user!" });
-    }
-    if (!record.usedBy) {
-      record.usedBy = userId;
-    }
-    if (!Array.isArray(record.users)) {
-      record.users = [userId];
-    } else if (!record.users.includes(userId)) {
-      record.users.push(userId);
-    }
-    saveState(state);
-  }
+      const key = String(body.key || "").trim().toUpperCase();
+      const userId = String(body.userId || "").trim();
+      if (!key || !userId) {
+        return sendJson(res, 200, { valid: false, reason: "Wrong Key" });
+      }
 
-  const plan = keyCfg.plan;
-  const limit = DURATIONS[plan];
+      let text = "";
+      try {
+        const ghRes = await fetch(KEYS_URL, { cache: "no-store" });
+        text = ghRes.ok ? await ghRes.text() : "";
+      } catch {
+        return sendJson(res, 500, { valid: false, reason: "Worker Error" });
+      }
 
-  if (!limit) {
-    return res.json({
-      valid: true,
-      planLabel: "Permanent",
+      const allowed = new Set(
+        text
+          .split(/\r?\n/)
+          .map((l) => l.trim().toUpperCase())
+          .filter((l) => l && !l.startsWith("#"))
+          .map((l) => l.split(":")[0].trim())
+      );
+
+      if (!allowed.has(key)) {
+        return sendJson(res, 200, { valid: false, reason: "Wrong Key" });
+      }
+
+      const bindings = loadBindings();
+      if (!bindings[key]) {
+        bindings[key] = userId;
+        saveBindings(bindings);
+        return sendJson(res, 200, { valid: true, reason: "Key Bound" });
+      }
+
+      if (String(bindings[key]) === userId) {
+        return sendJson(res, 200, { valid: true, reason: "Key Accepted" });
+      }
+
+      return sendJson(res, 200, { valid: false, reason: "Account Mismatch" });
     });
+    return;
   }
 
-  const activatedAt = Number(record.activatedAt || now);
-  const remaining = activatedAt + limit - now;
-
-  if (remaining <= 0) {
-    return res.json({ valid: false, reason: "Key Expired" });
-  }
-
-  const hours = Math.floor(remaining / 3600);
-  const mins = Math.floor((remaining % 3600) / 60);
-
-  return res.json({
-    valid: true,
-    planLabel: `${plan} (${hours}h ${mins}m left)`,
-  });
+  return sendJson(res, 404, { valid: false, reason: "Not Found" });
 });
 
-app.listen(PORT, () => {
-  console.log("Server running on port", PORT);
+server.listen(PORT, () => {
+  console.log(`Hossam Render Key API running on ${PORT}`);
 });
